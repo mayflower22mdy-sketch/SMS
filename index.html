@@ -321,7 +321,7 @@ function saveMaster(list){
  if(!o.name)return alert('အမည် ထည့်ပါ');
  if(list==='students'){addContact();o.photo=photo;o.contacts=contacts;o.phone=contacts[0]?.phone||''}
  if(editing)Object.assign(by(list,editing),o);else db[list].push({id:uid(),...o});
- save();closeForm();
+ save(); if (list === 'students') pushToFirestore('students', editing ? by(list, editing) : db.students[db.students.length - 1]);closeForm();
 }
 function del(list,id){
  if(used(list,id))return alert('အသုံးပြုထားသောကြောင့် ဖျက်လို့မရပါ');
@@ -435,7 +435,7 @@ function saveEnroll(){
   if((old.plan||'monthly')!==o.plan&&db.receipts.some(r=>r.student===old.student&&r.academic===old.academic))return alert('ငွေလက်ခံထားပြီးသားမို့ ပေးချေပုံ ပြောင်းလို့မရပါ');
   if(o.plan==='lump'){const paid=ledger({...old,plan:'lump',lumpTotal:1e12}).find(x=>x.lump).paid;if(o.lumpTotal<paid)return alert('စုစုပေါင်းက ပေးပြီးသားငွေ ('+num(paid)+') ထက် နည်းလို့မရပါ')}}
  if(editing)Object.assign(by('enrolls',editing),o);else db.enrolls.push({id:uid(),...o});
- save();closeForm();
+ save(); pushToFirestore('enrolls', editing ? by('enrolls', editing) : db.enrolls[db.enrolls.length - 1]);closeForm();
 }
 function delEnroll(id){
  const e=by('enrolls',id);
@@ -530,7 +530,7 @@ function saveCash(){
  if(c.paid!==c.net)return alert(`Payment စုစုပေါင်းက ${num(c.net)} ဖြစ်ရပါမယ်`);
  const r={id:uid(),no:db.receipts.reduce((m,x)=>Math.max(m,x.no),0)+1,student:e.student,academic:e.academic,grade:e.grade,branch:e.branch,month:c.lines[0].month,date,
  lines:c.lines.map(l=>({desc:l.desc,amount:l.amount,month:l.month,bal:l.bal,lump:l.lump})),total:c.total,discount:c.discount,net:c.net,note:$('note').value,pays:c.pays};
- db.receipts.push(r);cashE='';save();closeForm();
+ db.receipts.push(r);cashE='';save(); pushToFirestore('receipts', r);closeForm();
  if(confirm('သိမ်းပြီးပါပြီ။ ဘောင်ချာ ထုတ်မလား?'))printR(r.id);
 }
 function delR(id){if(confirm('ဒီဘောင်ချာကို ဖျက်မလား?')){db.receipts=db.receipts.filter(r=>r.id!==id);save();render()}}
@@ -2469,6 +2469,27 @@ render=function(){
 };
 
 render();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDradJQqtpyu3fqkOV8MXcP098afbJC_bY",
+    authDomain: "school-erp-f3b4b.firebaseapp.com",
+    projectId: "school-erp-f3b4b",
+    storageBucket: "school-erp-f3b4b.firebasestorage.app",
+    messagingSenderId: "759723224989",
+    appId: "1:759723224989:web:76b53149aba1497fc28974",
+    measurementId: "G-9TCGYEFRF4"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const firestoreDb = firebase.firestore();
+
+  function pushToFirestore(colName, obj) {
+    if (typeof firestoreDb === 'undefined'  !obj  !obj.id) return;
+    firestoreDb.collection(colName).doc(String(obj.id)).set(obj, { merge: true })
+      .catch(err => console.log(colName + ' error:', err));
+  }
 </script>
 </body>
 </html>
