@@ -1,0 +1,2474 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d9488">
+<title>School Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,"Pyidaungsu","Myanmar Text",sans-serif;background:#eef0f3;color:#2b2f38;display:flex;min-height:100vh;font-size:14px}
+nav{width:250px;background:#fff;padding:18px 20px;flex:none}.brand{font-size:19px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#4d7c2f;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+nav h4{margin:26px 0 8px;font-size:12px}nav a{display:flex;gap:12px;padding:11px 6px;border-radius:8px;cursor:pointer;color:#555}nav a.on{background:#eaf6f4;color:#17213d;font-weight:600}
+.wrap{flex:1;min-width:0}header{background:#fff;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:20px}
+main{padding:18px 40px}.card{background:#fff;border-radius:18px;padding:22px;margin-bottom:14px;overflow-x:auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #ddd;padding-bottom:14px;margin-bottom:6px}.head h2{margin:0;font-size:22px;font-weight:500}.head .tools{display:flex;gap:8px;align-items:center}.head select{min-width:180px}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid #e3e5ea;text-align:left;white-space:nowrap}th{font-weight:500;font-size:15px}
+tr.f td input{border:0;background:none;padding:2px;min-width:60px}tbody.z tr:nth-child(even){background:#f5f6fa}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid transparent;border-radius:8px;background:#eaf6f4;font:inherit}input[type=checkbox]{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}label{font-size:12px;color:#666}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;align-items:start}.cols>div>div{margin-bottom:10px}
+.photo{width:170px;height:170px;border-radius:10px;object-fit:cover;background:#dde1e8;display:flex;align-items:center;justify-content:center;font-size:70px}.thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px}
+button{padding:10px 30px;border:0;border-radius:24px;background:#17213d;color:#fff;cursor:pointer;margin:2px;font:inherit}
+button.red{background:#d9632c}button.light{background:#fff;color:#333;border:1px solid #999;border-radius:10px;padding:7px 14px}button.icon{background:none;color:#243b73;padding:2px 6px;font-size:18px}
+.foot{text-align:right;border-top:1px solid #ddd;padding-top:14px;margin-top:14px}.badge{background:#2fc3a0;color:#fff;border-radius:12px;padding:2px 12px;font-size:12px}
+.stat{border:1px solid #ddd;border-radius:10px;padding:10px}.stat b{display:block;font-size:20px}.n{text-align:right}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:8px 0}.mg label{display:block;font-size:12px}.mg input{padding:6px}summary{cursor:pointer;color:#243b73;font-weight:600}tr.mr td{border-bottom:1px solid #e3e5ea}small{color:#666}.bell{cursor:pointer;position:relative;padding:0 8px}.cnt{position:absolute;top:-8px;right:-4px;background:#d9262c;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px}.alarm{background:#fdecea;border:1px solid #d9262c;color:#8a1c1c;border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.alarm a{color:#8a1c1c;font-weight:600;text-decoration:underline;cursor:pointer}
+
+/* ===== Theme ===== */
+:root{--p:#0d9488;--p2:#0891b2;--ink:#0b3b3c;--line:#d5efeb}
+body{font-family:Poppins,"Noto Sans Myanmar","Pyidaungsu","Myanmar Text",sans-serif;background:radial-gradient(1200px 500px at 80% -10%,#ccfbf1 0,transparent 60%),#f1faf9;color:#1f2433}
+nav{background:linear-gradient(185deg,#0b3b3c 0,#134e4a 60%,#0f766e 100%);color:#99f6e4;box-shadow:6px 0 30px rgba(11,59,60,.18);position:sticky;top:0;height:100vh;overflow-y:auto;align-self:flex-start}
+.brand{color:#fff;font-weight:600;padding:6px 4px}
+.logo{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+nav h4{color:#5eead4;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600}
+nav a{color:#99f6e4;align-items:center;border-radius:12px;padding:11px 12px;transition:all .2s}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateX(3px)}
+nav a.on{background:linear-gradient(90deg,#14b8a6,#06b6d4);color:#fff;box-shadow:0 8px 18px rgba(20,184,166,.45)}
+header{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:5}
+#avatar .logo{width:38px;height:38px;box-shadow:0 0 0 2px #99f6e4}
+main{max-width:1500px}
+.card{border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(13,148,136,.07)}
+.head{border-bottom:1px solid var(--line)}
+.head h2,.card h3{color:var(--ink);font-weight:600}
+.card h4{color:#0f766e;margin:16px 0 8px}
+table{border-collapse:separate;border-spacing:0}
+th{background:#effcfa;color:#0f766e;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{border-bottom:1px solid #e3f3f1}
+tbody.z tr:nth-child(even){background:#f6fffd}
+tbody.z tr:hover,tr:hover>td{background:#e6fffb}
+tr.f td input{background:#fff;border:1px dashed #bfe3de;border-radius:8px}
+input,select,textarea{background:#f3fbfa;border:1px solid #d3ece8;border-radius:10px;transition:border .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#14b8a6;background:#fff;box-shadow:0 0 0 4px rgba(20,184,166,.14)}
+input[type=checkbox]{accent-color:#14b8a6}
+label{color:#6b7280;font-weight:500;margin-bottom:3px;display:block}
+button{background:linear-gradient(135deg,#0d9488,#0891b2);box-shadow:0 8px 18px rgba(13,148,136,.28);transition:transform .15s,box-shadow .15s,filter .15s;font-weight:500}
+button:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 12px 22px rgba(13,148,136,.34)}
+button:active{transform:translateY(0)}
+button.red{background:linear-gradient(135deg,#fb923c,#ef4444);box-shadow:0 8px 18px rgba(239,68,68,.28)}
+button.light{background:#fff;color:#0f766e;border:1px solid #99f6e4;box-shadow:none;border-radius:12px}
+button.light:hover{background:#e6fffb;box-shadow:none}
+button.icon{background:none;box-shadow:none;color:#14b8a6;border-radius:8px}
+button.icon:hover{background:#e6fffb;box-shadow:none;transform:none}
+.foot{border-top:1px solid var(--line)}
+.badge{background:linear-gradient(135deg,#10b981,#34d399);box-shadow:0 3px 8px rgba(16,185,129,.3)}
+.stat{background:linear-gradient(135deg,#fff 0,#effcfa 100%);border:1px solid var(--line);border-left:4px solid #14b8a6;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px rgba(13,148,136,.05);color:#6b7280;font-size:12.5px}
+.stat:nth-child(4n+2){border-left-color:#10b981}.stat:nth-child(4n+3){border-left-color:#f59e0b}.stat:nth-child(4n+4){border-left-color:#f43f5e}
+.stat b{color:var(--ink);font-size:22px;margin-top:2px}
+.alarm{background:linear-gradient(90deg,#fff1f2,#fff7ed);border:1px solid #fecaca;border-left:5px solid #ef4444;color:#9f1239;border-radius:16px}
+.bell{background:#e6fffb;border-radius:50%;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.photo{border-radius:20px}.thumb{border-radius:10px}
+details{background:#f6fffd;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+summary{color:#0f766e}
+.mk{display:flex!important;align-items:center;gap:6px;background:#fff;border:1px solid #d3ece8;border-radius:10px;padding:7px 9px;cursor:pointer;color:#374151!important;font-size:13px!important}
+.mk:has(input:checked){background:#e6fffb;border-color:#5eead4}
+.ck{display:inline-flex!important;align-items:center;gap:6px;color:#374151;cursor:pointer;margin:0 8px 0 0;font-size:13px}
+#print .paper{border-radius:12px}
+#print .bar button{box-shadow:none}
+@media(max-width:800px){nav{height:auto;position:static;padding:8px}nav a:hover{transform:none}header{height:58px;padding:0 14px}.card{padding:14px;border-radius:18px}}
+#print{display:none}
+#print.show{display:flex;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;flex-direction:column;align-items:center;overflow:auto;padding:14px}
+#print .bar{display:flex;gap:8px;margin-bottom:12px}#print .bar button{margin:0}
+#print .paper{background:#fff;width:100%;max-width:420px;padding:22px;border-radius:6px;font-size:14px}
+#print .paper table td,#print .paper table th{white-space:normal;padding:5px 2px}
+#print .logo{width:90px;height:90px;display:block;margin:0 auto 6px;font-size:40px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+@media(max-width:800px){body{display:block}nav{width:auto;display:flex;overflow-x:auto;white-space:nowrap;padding:8px;gap:6px}nav h4,.brand{display:none}main{padding:10px}}
+@media print{nav,.wrap{display:none}body{background:#fff;display:block}#print.show{position:static;background:none;padding:0;display:block}#print .bar{display:none}#print .paper{max-width:none;width:80mm;padding:0}}
+/* ===== Icons / responsive ===== */
+.si{width:20px;height:20px;flex:none}
+nav a .ic{display:inline-flex;width:22px;justify-content:center}
+.hl{display:flex;align-items:center;gap:12px}.ptitle{font-size:19px;font-weight:600;color:var(--ink)}
+.bell{color:#0d9488}.bell .si{width:20px;height:20px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.xc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(13,148,136,.07);display:flex;flex-direction:column;gap:12px}
+.xh{display:flex;gap:12px;align-items:center}.xh b{display:block;color:var(--ink);font-weight:600}.xh small{color:#6b7280;line-height:1.4;display:block}
+.xi{width:48px;height:48px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;color:#fff;flex:none;box-shadow:0 8px 16px rgba(13,148,136,.2)}.xi .si{width:24px;height:24px}
+.xi.c1{background:linear-gradient(135deg,#14b8a6,#06b6d4)}.xi.c2{background:linear-gradient(135deg,#10b981,#34d399)}.xi.c3{background:linear-gradient(135deg,#f59e0b,#fb923c)}.xi.c4{background:linear-gradient(135deg,#ec4899,#f43f5e)}.xi.c5{background:linear-gradient(135deg,#0ea5e9,#14b8a6)}.xi.c7{background:linear-gradient(135deg,#06b6d4,#ec4899)}.xi.c6{background:linear-gradient(135deg,#14b8a6,#22d3ee)}
+.xc button{margin:auto 0 0;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.xc button .si{width:18px;height:18px}
+@media(min-width:801px) and (max-width:1100px){
+ nav{width:78px;padding:14px 10px}
+ nav .lb,nav .bn,nav h4{display:none}
+ nav a{justify-content:center;padding:12px 0}nav a:hover{transform:none}
+ .brand{justify-content:center}
+ main{padding:18px 20px}header{padding:0 20px}
+ .xgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:800px){
+ body{display:block;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ nav{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;width:auto;z-index:60;display:flex;flex-direction:row;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;background:linear-gradient(180deg,#134e4a,#0b3b3c);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(11,59,60,.35);scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav h4,.brand{display:none}
+ nav a{flex:0 0 auto;flex-direction:column;gap:3px;padding:7px 10px;min-width:66px;font-size:10.5px;text-align:center;border-radius:14px;align-items:center;white-space:nowrap}
+ nav a .ic .si{width:22px;height:22px}
+ nav a.on{box-shadow:0 6px 14px rgba(20,184,166,.5)}
+ header{height:56px;padding:0 12px}
+ .ptitle{font-size:16px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #branchSel{max-width:128px;font-size:13px!important;padding:7px 8px}
+ #avatar .logo{width:34px;height:34px}
+ main{padding:12px 10px}
+ .card{padding:14px;border-radius:18px}
+ .head h2{font-size:18px}
+ .head{gap:8px}.head .tools{flex-wrap:wrap}.head select{min-width:0;width:100%}
+ .grid{grid-template-columns:1fr}.grid:has(.stat){grid-template-columns:1fr 1fr}
+ .cols{grid-template-columns:1fr;gap:14px}
+ .stat b{font-size:18px}
+ .foot{display:flex;gap:8px;flex-wrap:wrap}.foot button{flex:1;margin:0}
+ button{padding:11px 20px}
+ .alarm{padding:10px 12px;font-size:13px}
+ .photo{width:130px;height:130px}
+ input,select,textarea{font-size:16px}
+ .xgrid{grid-template-columns:1fr}
+ table.rt,table.rt tbody,table.rt thead,table.rt tr,table.rt td{display:block;width:100%}
+ table.rt tr.hd,table.rt tr.f{display:none}
+ table.rt tr{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:6px 12px;background:#fff!important;box-shadow:0 3px 10px rgba(13,148,136,.05)}
+ table.rt td{display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:normal;border:0;border-bottom:1px dashed #e3f3f1;padding:7px 0;text-align:right}
+ table.rt td:last-child{border-bottom:0}
+ table.rt td::before{content:attr(data-label);font-weight:600;color:#6b7280;text-align:left;font-size:12px;flex:none;max-width:45%}
+ table.rt td[colspan]::before{content:none}
+ #print .paper{max-width:100%}
+}
+@media(max-width:380px){nav a{min-width:60px;padding:6px 8px}.ptitle{display:none}}
+@media print{nav{display:none!important}body{padding:0!important}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:8px 14px;border-radius:999px;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59!important;cursor:pointer;font-weight:500;font-size:14px}
+.chip.on{background:linear-gradient(135deg,#0d9488,#0891b2);color:#fff!important;border-color:transparent;box-shadow:0 6px 14px rgba(13,148,136,.3)}
+.chip input{display:none}
+.tg{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:500}
+.tg.ok{background:#dcfce7;color:#166534}.tg.fr{background:#fef3c7;color:#92400e}.tg.no{background:#f3f4f6;color:#6b7280}
+.fr-l{background:#fffbeb!important;border-color:#fcd34d!important;color:#92400e!important}
+/* ===== student search ===== */
+.sp{position:relative}
+.sres{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;max-height:340px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(11,59,60,.18);margin-top:6px}
+.sr{display:flex;gap:12px;align-items:center;padding:9px 12px;cursor:pointer;border-bottom:1px solid #eef6f5}.sr:hover,.sr.sel{background:#e6fffb}.sr small,.picked small{color:#6b7280}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:#ccfbf1;border:2px solid #fff;box-shadow:0 0 0 1px #99f6e4}
+.av.ph{display:inline-flex;align-items:center;justify-content:center;font-weight:600;color:#0f766e}
+.av.big{width:64px;height:64px;font-size:24px}
+.picked{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#e6fffb,#f6fffd);border:1px solid #99f6e4;border-radius:16px;padding:10px 14px;margin-bottom:10px}
+/* ===== ID card ===== */
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pair{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px;background:#f1faf9;border-radius:18px}
+.idc{width:204px;height:324px;border-radius:14px;overflow:hidden;position:relative;background:#fff;box-shadow:0 8px 22px rgba(11,59,60,.2);font-family:Poppins,"Noto Sans Myanmar",sans-serif;color:#133;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.idf-top{background:linear-gradient(160deg,#14532d,#1a4d00 55%,#2f7d0a);color:#fff;text-align:center;padding:10px 8px 32px;border-radius:0 0 50% 50%/0 0 26px 26px}
+.idf-top .lg{width:46px;height:46px;border-radius:50%;border:2px solid #b6f23a;background:#fff;object-fit:cover;display:block;margin:0 auto 4px}
+.idf-top .sn{font-weight:600;font-size:11.5px;line-height:1.2}.idf-top small{font-size:9px;color:#d9f99d}
+.idf-ph{width:78px;height:78px;border-radius:50%;margin:-26px auto 0;background:#ecfccb;border:4px solid #a3e635;box-shadow:0 4px 10px rgba(0,0,0,.2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.idf-ph img{width:100%;height:100%;object-fit:cover}
+.idf-name{text-align:center;font-weight:600;font-size:14px;margin:5px 8px 0;line-height:1.25;color:#14532d}
+.idf-code{text-align:center;font-size:10.5px;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,#f97316,#fb923c);width:max-content;margin:3px auto 5px;padding:2px 12px;border-radius:999px;font-weight:500}
+.idf-info,.idb-body{padding:0 14px}
+.cr{display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:2.5px 0;border-bottom:1px dashed #d9f0c0}.cr span{color:#6b7f6b}.cr b{font-weight:500;text-align:right;color:#133}
+.idf-bar{position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,#a3e635,#facc15,#f97316)}
+.idc.back{background:#f7fee7}
+.idb-top{background:linear-gradient(160deg,#14532d,#2f7d0a);color:#fff;padding:12px;display:flex;gap:8px;align-items:center}.idb-top img{width:34px;height:34px;border-radius:50%;border:2px solid #b6f23a;background:#fff}.idb-top b{font-size:11px;display:block;line-height:1.2}.idb-top small{font-size:9px;color:#d9f99d}
+.idb-body{padding-top:12px;position:relative;z-index:1}.idb-body h5{margin:0 0 6px;color:#14532d;font-size:11px}
+.idb-body .cr b{max-width:68%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idb-qr{position:absolute;left:0;right:0;bottom:28px;text-align:center;z-index:1}.idb-qr .qr{background:#fff;padding:3px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:block;margin:0 auto 2px}.idb-qr small{font-size:9px;color:#4d6b3a;letter-spacing:.08em}
+.idb-note{margin-top:14px;text-align:center;font-size:9.5px;color:#4d6b3a;line-height:1.5}
+.idb-foot{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:9.5px;color:#fff;padding:5px;background:linear-gradient(90deg,#14532d,#2f7d0a)}
+.wm{position:absolute;width:120px;height:120px;border-radius:50%;left:42px;top:120px;opacity:.07}
+#print.cards .cardsheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px;background:#fff;padding:14px;border-radius:12px;width:min(1000px,100%)}
+@page{size:A4;margin:8mm}
+@media print{
+ #print.cards .cardsheet{display:grid;grid-template-columns:repeat(2,1fr);gap:4mm;padding:0;width:auto;border-radius:0}
+ #print.cards .pair{break-inside:avoid;page-break-inside:avoid;background:none;padding:0;flex-wrap:nowrap;gap:2mm;justify-content:flex-start}
+ #print.cards .idc{box-shadow:none;outline:.2mm solid #bbb;width:54mm;height:85.6mm;border-radius:3mm}
+ #print.cards .idc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print.cards .idf-top,#print.cards .idb-top,#print.cards .idb-foot,#print.cards .idf-bar,#print.cards .idf-code{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:800px){.idc{width:180px;height:286px}.idf-ph{width:72px;height:72px}.pair{gap:8px}}
+.scanm{position:fixed;inset:0;z-index:200;background:rgba(5,40,40,.78);display:flex;align-items:center;justify-content:center;padding:14px}
+.scanbox{background:#fff;border-radius:22px;padding:18px;width:min(440px,100%);text-align:center}
+.scanbox h3{margin:0 0 12px;font-size:16px;color:var(--ink)}
+.vw{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1/1}
+.vw video{width:100%;height:100%;object-fit:cover}
+.vw i{position:absolute;inset:18%;border:3px solid #5eead4;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+@media print{.scanm{display:none!important}}
+.auth{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(900px 500px at 80% -10%,#99f6e4 0,transparent 60%),linear-gradient(160deg,#0b3b3c,#0f766e 60%,#0891b2)}
+.authbox{width:min(400px,100%);background:#fff;border-radius:26px;padding:26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:left}
+.authbox h2{text-align:center;margin:8px 0 2px;color:var(--ink);font-size:20px}
+.authbox .alogo{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto;box-shadow:0 0 0 4px #99f6e4}
+.authbox .asub{text-align:center;color:#6b7280;margin:4px 0 14px}
+.authbox label{margin-top:10px}.authbox button{width:100%;margin-top:14px}
+.aerr{color:#dc2626;font-size:13px;min-height:18px;margin:8px 0 0}
+.me{display:inline-flex!important;align-items:center;gap:6px;padding:7px 12px!important;border-radius:999px!important;font-size:13px}
+.me .mn small{background:#ccfbf1;color:#0f766e;border-radius:999px;padding:1px 7px;margin-left:3px;font-size:11px}
+.me .si{width:17px;height:17px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+@media(max-width:800px){.me .mn{display:none}.me{padding:8px!important}}
+@media print{.auth{display:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav><div class="wrap"><header><span class="hl"><span id="ptitle" class="ptitle"></span><span id="bell" class="bell" onclick="go('overdue')"></span></span><span style="display:flex;gap:12px;align-items:center"><select id="branchSel" style="width:auto;font-size:15px" onchange="db.branch=this.value;save();go(page)"></select><span id="avatar"></span><button id="meBtn" class="light me" onclick="meMenu()"></button></span></header><main id="main"></main></div><div id="print"></div><input type="file" id="logoIn" accept="image/*" hidden onchange="setLogo(this)">
+<script>
+const KEY='school_system_v1';
+const blank=()=>({school:'Royal Education',logo:'',dueDay:5,branches:[{id:'b1',name:'School1'},{id:'b2',name:'School2'}],branch:'',seq:1,students:[],academics:[],grades:['Nursery','Pre KG','KG'].map((n,i)=>({id:'g'+i,name:n})),rooms:[],
+methods:['Cash','K-Pay','AYA Pay'].map((n,i)=>({id:'m'+i,name:n})),fees:[],enrolls:[],receipts:[]});
+let db=blank();try{db=Object.assign(db,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+/* ကျောင်းခွဲ: မသတ်မှတ်ရသေးသော အဟောင်းများကို ပထမကျောင်းခွဲထဲ ထည့် */
+function migrate(){
+ if(!Array.isArray(db.users))db.users=[];
+ if(!Array.isArray(db.branches)||!db.branches.length)db.branches=blank().branches;
+ if(db.branch&&!db.branches.some(b=>b.id===db.branch))db.branch='';
+ const first=db.branches[0].id;
+ ['students','rooms','enrolls','receipts'].forEach(l=>(db[l]||[]).forEach(x=>{if(!x.branch)x.branch=first}));
+}
+migrate();
+const vis=x=>!db.branch||x.branch===db.branch;
+const branchName=id=>(db.branches.find(b=>b.id===id)||{}).name||'';
+const branchSel=v=>`<select id="f_branch">${db.branches.map(b=>`<option value="${b.id}" ${b.id===(v||db.branch||db.branches[0].id)?'selected':''}>${esc(b.name)}</option>`).join('')}</select>`;
+const visB=x=>!db.branch||!x.branch||x.branch===db.branch;
+const BR_ALL=['academics','grades','fees'];
+const branchSelAll=(v,id='f_branch')=>`<select id="${id}"><option value="">ကျောင်းခွဲအားလုံး</option>${db.branches.map(b=>`<option value="${b.id}" ${b.id===v?'selected':''}>${esc(b.name)}</option>`).join('')}</select>`;
+const brLabel=id=>id?branchName(id):'အားလုံး';
+const scope=()=>db.branch?branchName(db.branch):'ကျောင်းခွဲအားလုံး';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('သိမ်းလို့မရပါ။ Backup ထုတ်ထားပါ။')}}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Number(v||0).toLocaleString('en-US');
+const uid=()=>'x'+(db.seq++)+'_'+Date.now().toString(36);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const by=(list,id)=>db[list].find(x=>x.id===id)||{};
+const opts=(list,sel)=>'<option value="">-- ရွေးပါ --</option>'+db[list].filter(x=>BR_ALL.includes(list)?(visB(x)||x.id===sel):(!['students','rooms'].includes(list)||vis(x)||x.id===sel)).map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('');
+const table=(head,rows)=>`<table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length}">စာရင်းမရှိသေးပါ</td></tr>`}</table>`;
+const field=(label,html)=>`<div><label>${label}</label>${html}</div>`;
+const input=(id,v,type='text')=>`<input id="${id}" type="${type}" value="${esc(v)}">`;
+
+/* master data */
+const forms={
+ students:{title:'Student',f:[['name','Full Name'],['gender','Gender'],['birth','Birthdate','date'],['father','Father Name'],['phone','Phone','tel'],['address','Address'],['branch','Branch','branch']]},
+ academics:{title:'Academic',f:[['name','Academic Name'],['start','Start Date','date'],['end','End Date','date'],['branch','Branch','branchall']]},
+ grades:{title:'Grade',f:[['name','Grade'],['branch','Branch','branchall']]},
+ rooms:{title:'Room',f:[['name','Room Name'],['max','Max Student','number'],['branch','Branch','branch']]},
+ methods:{title:'Payment',f:[['name','Description']]}
+};
+let page='students',editing=null,adding=false,photo='',contacts=[];
+const DEFAULT_LOGO='data:image/jpeg;base64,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';
+const logo=()=>`<img class="logo" src="${esc(db.logo||DEFAULT_LOGO)}">`;
+const btn=(icon,title,fn)=>`<button class="icon" title="${title}" onclick="${fn}">${icon}</button>`;
+const head=(title,tools='')=>`<div class="head"><h2>${title}</h2><div class="tools">${tools}${btn('⟳','Refresh','render()')}</div></div>`;
+const addBtn=label=>`<button class="light" onclick="openForm(null)">${label}</button>`;
+function grid(cols,rows){
+ return `<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}<th></th></tr><tr class="f">${cols.map((c,i)=>`<td><input data-c="${i}" placeholder="🔍" oninput="filterRows()"></td>`).join('')}<td></td></tr></thead>
+ <tbody class="z">${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}">စာရင်းမရှိသေးပါ</td></tr>`}</tbody></table>`;
+}
+function filterRows(){
+ const q=[...document.querySelectorAll('tr.f input')];
+ document.querySelectorAll('tbody.z tr').forEach(r=>r.hidden=!q.every(i=>!i.value||(r.cells[i.dataset.c]?.textContent||'').toLowerCase().includes(i.value.toLowerCase())));
+}
+function openForm(id){
+ editing=id;adding=true;
+ const s=page==='students'&&id?by('students',id):{};
+ photo=s.photo||'';contacts=(s.contacts||[]).map(c=>({...c}));render();scrollTo(0,0);
+}
+function closeForm(){editing=null;adding=false;render()}
+const thumb=src=>src?`<img class="thumb" src="${esc(src)}">`:'';
+function master(list){
+ const c=forms[list];
+ if(!adding){
+  $('main').innerHTML=`<div class="card">${head(c.title+' List',addBtn('+ Add '+c.title))}${grid(c.f.map(x=>x[1]),db[list].filter(x=>BR_ALL.includes(list)?visB(x):(!['students','rooms'].includes(list)||vis(x))).map(x=>[...c.f.map(([k],i)=>(i?'':thumb(x.photo))+esc(k==='branch'?(BR_ALL.includes(list)?brLabel(x[k]):branchName(x[k])):x[k])),
+  (list==='students'?btn('🪪','ကျောင်းသားကဒ်',`cardOne('${x.id}')`):'')+btn('✎','Edit',`openForm('${x.id}')`)+btn('🗑','Delete',`del('${list}','${x.id}')`)]))}</div>`;return;
+ }
+ const cur=editing?by(list,editing):{};
+ if(list==='students')return studentForm(cur);
+ $('main').innerHTML=`<div class="card">${head(c.title)}<div class="grid">${c.f.map(([k,l,t])=>field(l,t==='branch'?branchSel(cur.branch):t==='branchall'?branchSelAll(cur.branch):input('f_'+k,cur[k],t))).join('')}</div>
+ <div class="foot"><button onclick="saveMaster('${list}')">Save</button><button class="light" onclick="closeForm()">Cancel</button></div></div>`;
+}
+const sf=[['code','Student Code'],['name','Full Name'],['gender','Gender'],['birth','Birthdate','date'],['reg','Registration Date','date'],['father','Father Name'],['fatherNrc','Father NRC (မှတ်ပုံတင်)'],['mother','Mother Name'],['motherNrc','Mother NRC (မှတ်ပုံတင်)'],['address','Address'],['branch','Branch','branch']];
+function studentForm(cur){
+ const one=([k,l,t])=>field(l,k==='branch'?branchSel(cur.branch):k==='gender'?`<select id="f_gender">${['Male','Female'].map(g=>`<option ${cur.gender===g?'selected':''}>${g}</option>`).join('')}</select>`:k==='address'?`<textarea id="f_address" rows="4">${esc(cur.address)}</textarea>`:input('f_'+k,cur[k],t));
+ $('main').innerHTML=`<div class="card"><div class="cols">
+ <div><h3>Student Image</h3><div id="pv"></div><div><input type="file" accept="image/*" onchange="pick(this.files[0],u=>{photo=u;showPhoto()})"></div><h3>Student Info</h3>${sf.slice(0,3).map(one).join('')}</div>
+ <div>${sf.slice(3).map(one).join('')}</div>
+ <div><h3>Contacts</h3><div id="contacts"></div>${field('Name (တော်စပ်ပုံ)',input('cname',''))}${field('Phone',input('cphone','','tel'))}<button class="light" onclick="addContact()">+ Add Contact</button></div>
+ </div><div class="foot"><button onclick="saveMaster('students')">Save Changes</button><button class="light" onclick="closeForm()">Cancel</button></div></div>`;
+ showPhoto();showContacts();
+}
+function showPhoto(){$('pv').innerHTML=photo?`<img class="photo" src="${esc(photo)}">${btn('✕','Remove',"photo='';showPhoto()")}`:'<div class="photo">👤</div>'}
+function showContacts(){$('contacts').innerHTML=contacts.map((c,i)=>`<div class="stat">👤 ${esc(c.name)}<br>📞 ${esc(c.phone)} ${btn('✕','Remove',`contacts.splice(${i},1);showContacts()`)}</div>`).join('')}
+function addContact(){
+ const name=$('cname').value.trim(),phone=$('cphone').value.trim();
+ if(!name&&!phone)return;
+ contacts.push({name,phone});$('cname').value='';$('cphone').value='';showContacts();
+}
+/* shrink pictures so they fit in browser storage */
+function pick(file,done){
+ if(!file)return;
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const k=Math.min(1,240/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);done(c.toDataURL('image/png'))};
+ img.onerror=()=>alert('ပုံဖိုင် မမှန်ပါ');img.src=url;
+}
+function used(list,id){
+ const k={students:'student',academics:'academic',grades:'grade',rooms:'room'}[list];
+ if(list==='methods')return db.receipts.some(r=>r.pays.some(p=>p.method===id));
+ return [...db.enrolls,...db.receipts,...db.fees].some(x=>x[k]===id);
+}
+function saveMaster(list){
+ const o={};
+ (list==='students'?sf:forms[list].f).forEach(([k])=>o[k]=$('f_'+k).value.trim());
+ if(!o.name)return alert('အမည် ထည့်ပါ');
+ if(list==='students'){addContact();o.photo=photo;o.contacts=contacts;o.phone=contacts[0]?.phone||''}
+ if(editing)Object.assign(by(list,editing),o);else db[list].push({id:uid(),...o});
+ save();closeForm();
+}
+function del(list,id){
+ if(used(list,id))return alert('အသုံးပြုထားသောကြောင့် ဖျက်လို့မရပါ');
+ if(!confirm('ဖျက်မှာ သေချာပါသလား?'))return;
+ db[list]=db[list].filter(x=>x.id!==id);save();render();
+}
+
+/* school fee per academic + grade */
+let feeSel={academic:'',grade:''};
+const findFee=(a,g,br)=>{const l=db.fees.filter(f=>f.academic===a&&f.grade===g);return l.find(f=>br&&f.branch===br)||l.find(f=>!f.branch)||l.find(f=>!br)};
+const defaults=()=>[['School Fee',false],['Lunch Fee',false],['Name Card',true],['Registration',true],['Ferry',false]].map(([desc,once])=>({desc,amount:0,once,start:'',due:''}));
+let ROWM=[];
+function itemRow(i,pickable){
+ const cols=pickable?6:5;
+ const isL=/lunch|ထမင်း/i.test(i.desc),freeBox=pickable&&isL?`<p style="margin:12px 0 4px"><label class="mk fr-l"><input class="fr" type="checkbox" ${i.free?'checked':''}> 🎁 ကျောင်းက ကြွေးထားသည် (Free) - ကောက်ခံမည့်စာရင်း မပါ၊ ဘောက်ချာမှာ မှတ်ချက်ပါမယ်</label></p>`:'';
+ const skipBox=freeBox+(pickable&&i.desc!=='School Fee'&&!i.once?`<p style="margin:12px 0 4px"><b>${/lunch|ထမင်း/i.test(i.desc)?'🍚 စားမည့်လများ':'ယူမည့်လများ'}</b> <small>(မစားတဲ့လ/မယူတဲ့လ ကွက်ကို ဖြုတ်ပါ၊ ပြန်စားချင်ရင် ပြန်ခြစ်ပါ)</small></p><div class="mg">${ROWM.map(m=>`<label class="mk"><input class="sk" type="checkbox" data-m="${m}" ${i.skip&&i.skip[m]?'':'checked'}> ${monLabel(m)}</label>`).join('')}</div>`:'');
+ const mrow=ROWM.length&&!i.once?`<tr class="mr"><td colspan="${cols}"><details ${i.desc==='School Fee'||(i.months&&Object.keys(i.months).length)||(i.skip&&Object.keys(i.skip).length)||i.free||(pickable&&/lunch|ထမင်း/i.test(i.desc))?'open':''}><summary>📅 လအလိုက် နှုန်းထား (ကွက်လပ်ထားရင် အပေါ်က Amount အတိုင်း)</summary><div class="mg">${ROWM.map(m=>`<label>${monLabel(m)}<input class="m" data-m="${m}" type="number" min="0" placeholder="${esc(i.amount||0)}" value="${i.months&&i.months[m]!==undefined?esc(i.months[m]):''}"></label>`).join('')}</div>${skipBox}</details></td></tr>`:'';
+ return `<tr class="it"><td><input class="d" value="${esc(i.desc)}" ${i.desc==='School Fee'?'readonly':''}></td><td><input class="s" type="date" value="${esc(i.start)}"></td><td><input class="u" type="date" value="${esc(i.due)}"></td><td><input class="a" type="number" min="0" value="${esc(i.amount)}"></td><td><input class="o" type="checkbox" ${i.once?'checked':''}></td>${pickable?`<td><input class="on" type="checkbox" ${i.on===false?'':'checked'}></td>`:''}</tr>${mrow}`;
+}
+const itemTable=(items,pickable)=>`<table><thead><tr><th>Description</th><th>Bill Start</th><th>Due Date</th><th>Amount</th><th>One Time</th>${pickable?'<th>ယူမည်<br><small>(တစ်နှစ်လုံး မစားရင် ဖြုတ်)</small></th>':''}</tr></thead><tbody id="items">${items.map(i=>itemRow(i,pickable)).join('')}</tbody></table>`;
+const readItems=()=>[...document.querySelectorAll('.it')].map(r=>{
+ const q=c=>r.querySelector(c),mr=r.nextElementSibling&&r.nextElementSibling.classList.contains('mr')?r.nextElementSibling:null,months={},skip={};
+ if(mr)mr.querySelectorAll('.sk').forEach(c=>{if(!c.checked)skip[c.dataset.m]=true});
+ if(mr)mr.querySelectorAll('.m').forEach(i=>{if(i.value!=='')months[i.dataset.m]=Math.max(0,+i.value)});
+ return {desc:q('.d').value.trim(),start:q('.s').value,due:q('.u').value,amount:Math.max(0,+q('.a').value),once:q('.o').checked,on:q('.on')?q('.on').checked:true,months,skip,free:!!(mr&&mr.querySelector('.fr')&&mr.querySelector('.fr').checked)};
+}).filter(i=>i.desc);
+function feeRefresh(){const items=readItems();ROWM=monthsFor($('academic').value);$('feeTbl').innerHTML=itemTable(items,false)}
+function fees(){
+ if(!adding){
+  const list=db.fees.filter(f=>visB(f)&&(!feeSel.academic||f.academic===feeSel.academic));
+  const amt=(f,d)=>{const i=f.items.find(i=>i.desc===d);if(!i)return '';const ms=monthsFor(f.academic),v=(ms.length?ms:[null]).map(m=>m?monthAmt(i,m):+i.amount),mn=Math.min(...v),mx=Math.max(...v);return mn===mx?num(mn):num(mn)+' ~ '+num(mx)};
+  $('main').innerHTML=`<div class="card">${head('Academic Grade',`<select onchange="feeSel.academic=this.value;render()">${opts('academics',feeSel.academic)}</select>`+addBtn('$ Set School Fee'))}
+  ${grid(['Academic','Start','End','Grade','Branch','Registration Fee','School Fee'],list.map(f=>{const a=by('academics',f.academic);return [esc(a.name),a.start,a.end,esc(by('grades',f.grade).name),esc(brLabel(f.branch)),amt(f,'Registration'),amt(f,'School Fee'),btn('✎','Edit',`openForm('${f.id}')`)+btn('🗑','Delete',`delFee('${f.id}')`)]}))}</div>`;return;
+ }
+ const f=editing?by('fees',editing):{academic:feeSel.academic,grade:'',branch:db.branch,items:defaults()};
+ ROWM=monthsFor(f.academic);
+ $('main').innerHTML=`<div class="card">${head('School Fee')}<div class="grid">
+ ${field('Academic',`<select id="academic" onchange="feeRefresh()">${opts('academics',f.academic)}</select>`)}${field('Grade',`<select id="grade">${opts('grades',f.grade)}</select>`)}${field('Branch (ကျောင်းခွဲ)',branchSelAll(f.branch!==undefined?f.branch:db.branch,'fbranch'))}</div>
+ <div id="feeTbl">${itemTable(f.items)}</div><p><small>📌 <b>Bill Start</b> = ဒီလကစပြီး ကောက်မယ်။ <b>Due Date</b> = ဒီလအထိပဲ ကောက်မယ် (ဒီလအပါအဝင်)။ လကိုသာ ကြည့်ပါတယ် (ရက်မကြည့်ပါ)၊ ကွက်လပ်ထားရင် ပညာသင်နှစ်တစ်ခုလုံး ကောက်မယ်။ <b>One Time</b> ဆိုရင် Bill Start ရှိတဲ့လမှာ တစ်ကြိမ်ပဲ ကောက်မယ်။</small></p><button class="light" onclick="$('items').insertAdjacentHTML('beforeend',itemRow({desc:'',amount:0,start:'',due:'',months:{}}))">$ Add Other Fee</button>
+ <div class="foot"><button onclick="saveFee()">Save</button><button class="light" onclick="closeForm()">Cancel</button></div></div>`;
+}
+function saveFee(){
+ const academic=$('academic').value,grade=$('grade').value;
+ if(!academic||!grade)return alert('Academic နဲ့ Grade ရွေးပါ');
+ const branch=$('fbranch').value,old=db.fees.find(f=>f.academic===academic&&f.grade===grade&&(f.branch||'')===branch);
+ if(old&&old.id!==editing)return alert('ဒီ Grade (ဒီကျောင်းခွဲ) အတွက် သတ်မှတ်ပြီးသားပါ။ Edit လုပ်ပါ');
+ const o={academic,grade,branch,items:readItems()};
+ if(editing)Object.assign(by('fees',editing),o);else db.fees.push({id:uid(),...o});
+ save();closeForm();
+}
+function delFee(id){if(confirm('ဖျက်မလား?')){db.fees=db.fees.filter(f=>f.id!==id);save();render()}}
+
+/* enrollment */
+let enG=[],enAc='';
+function age(b){if(!b)return '';const d=new Date(b),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth()-(n.getDate()<d.getDate()?1:0);return `${Math.floor(m/12)}Y & ${m%12}M`}
+function togGrade(id){enG=enG.includes(id)?enG.filter(x=>x!==id):[...enG,id];render()}
+const lunchTag=e=>{const i=itemsOf(e).find(i=>/lunch|ထမင်း/i.test(i.desc));return !i?'-':(i.on===false?'✘ မစား':(i.free?'🎁 Free':'🍚 စား')+(i.skip&&Object.keys(i.skip).length?' <small>('+Object.keys(i.skip).length+' လမစား)</small>':''))};
+function enroll(){
+ if(!adding){
+  const inAc=db.enrolls.filter(e=>vis(e)&&(!enAc||e.academic===enAc)),list=inAc.filter(e=>!enG.length||enG.includes(e.grade));
+  const cnt=g=>inAc.filter(e=>e.grade===g).length,gen=g=>list.filter(e=>by('students',e.student).gender===g).length;
+  $('main').innerHTML=`<div class="card">${head('Enrollment',`<select onchange="enAc=this.value;render()">${opts('academics',enAc)}</select>`+addBtn('🎓 Enrollment'))}
+  <div class="grid"><div class="stat">ကျောင်းသား စုစုပေါင်း (စာရင်းသွင်းထား)<b>${db.students.filter(vis).length}</b></div><div class="stat">${enAc?'ရွေးထားသောနှစ်':'ပညာသင်နှစ်အားလုံး'} တက်နေသူ<b>${inAc.length}</b></div>
+  <div class="stat">${enG.length?'ရွေးထားသောအတန်း ('+enG.map(g=>esc(by('grades',g).name)).join(', ')+')':'အတန်းအားလုံး'}<b>${list.length}</b></div><div class="stat">ကျား / မ (ရွေးထားသည်)<b>${gen('Male')} / ${gen('Female')}</b></div></div>
+  <p><b>အတန်းရွေးပါ</b> (နှစ်ခု သုံးခု ရွေးနိုင်ပါတယ်)</p>
+  <p><button class="${enG.length?'light':''}" onclick="enG=[];render()">အားလုံး</button>${db.grades.map(g=>`<label style="font-size:14px;color:#222;display:inline-flex;gap:6px;align-items:center;margin:4px 10px 4px 0;padding:6px 12px;border-radius:20px;background:${enG.includes(g.id)?'#bff5ec':'#eaf6f4'};cursor:pointer"><input type="checkbox" ${enG.includes(g.id)?'checked':''} onchange="togGrade('${g.id}')">${esc(g.name)} <b>${cnt(g.id)}</b></label>`).join('')}</p>
+  ${grid(['Academic','Grade','Student','Gender','Age','Enroll Date','Room','ထမင်း','ပေးချေပုံ','Status'],list.map(x=>{const s=by('students',x.student);return [esc(by('academics',x.academic).name),esc(by('grades',x.grade).name),esc(s.name),esc(s.gender),age(s.birth),x.date,esc(by('rooms',x.room).name),lunchTag(x),x.plan==='lump'?'ကျောင်းလခ အရစ်ကျ ('+num(x.lumpTotal)+')':'လစဉ်','<span class="badge">Active</span>',btn('✎','Edit',`openForm('${x.id}')`)]}))}</div>`;return;
+ }
+ const e=editing?by('enrolls',editing):{date:today()};
+ $('main').innerHTML=`<div class="card">${head('Enrollment')}<div class="grid">
+ ${field('Academic',`<select id="academic" onchange="loadItems()">${opts('academics',e.academic)}</select>`)}${field('Grade',`<select id="grade" onchange="loadItems()">${opts('grades',e.grade)}</select>`)}
+ ${field('Student',`<select id="student">${opts('students',e.student)}</select>`)}${field('Room',`<select id="room">${opts('rooms',e.room)}</select>`)}
+ ${field('Enroll Date',input('date',e.date,'date'))}
+ ${field('ပေးချေပုံ',`<select id="plan" onchange="planUI(true)"><option value="monthly">လစဉ်ပေး</option><option value="lump" ${e.plan==='lump'?'selected':''}>ကျောင်းလခ အရစ်ကျ (School Fee တစ်ခုတည်း၊ ကျန်တာ လစဉ်ကောက်)</option></select>`)}
+ <div id="lumpBox" style="display:none">${field('တစ်နှစ်စာ ကျောင်းလခ (School Fee) စုစုပေါင်း',`<input id="lumpTotal" type="number" min="0" value="${esc(e.lumpTotal||'')}">`)}</div></div><div id="fees"></div>
+ <div class="foot"><button onclick="saveEnroll()">Save</button>${editing?`<button class="red" onclick="delEnroll('${editing}')">Delete</button>`:''}<button class="light" onclick="closeForm()">Cancel</button></div></div>`;
+ loadItems();
+}
+function itemsOf(e){
+ if(e.items)return e.items;
+ return (findFee(e.academic,e.grade,e.branch)?.items||[]).map(i=>({...i,amount:i.desc==='Ferry'&&e.ferry?e.ferry:i.amount,on:i.desc!=='Ferry'||!!e.ferry}));
+}
+function yearTotal(){
+ const t={academic:$('academic').value,date:$('date').value,items:readItems()};
+ return ledger(t,true).filter(l=>l.desc==='School Fee').reduce((x,l)=>x+l.due,0);
+}
+function planUI(fill){
+ const lump=$('plan').value==='lump';$('lumpBox').style.display=lump?'':'none';
+ if(lump&&fill&&!(+$('lumpTotal').value)){const y=yearTotal();if(y)$('lumpTotal').value=y}
+}
+function loadItems(){
+ const academic=$('academic').value,grade=$('grade').value,e=editing?by('enrolls',editing):{};
+ const items=e.academic===academic&&e.grade===grade?itemsOf(e):itemsOf({academic,grade});
+ ROWM=monthsFor(academic,$('date').value);$('fees').innerHTML=items.length?itemTable(items,true)+'<p><small>🍚 ထမင်းမစားတဲ့ ကလေးဆိုရင် <b>Lunch Fee</b> တန်းက "ယူမည်" အမှန်ခြစ်ကို ဖြုတ်ပါ။ အရစ်ကျရွေးရင် School Fee တစ်ခုတည်းပဲ အရစ်ကျဖြစ်ပြီး ထမင်းဖိုးနဲ့ other fee တွေကို လစဉ်ကောက်ပါမယ်။</small></p>':'<p>Academic၊ Grade ရွေးပြီး School Fee သတ်မှတ်ထားရပါမယ်</p>';
+ if($('plan'))planUI(false);
+}
+function saveEnroll(){
+ const o={};['academic','grade','student','room','date'].forEach(k=>o[k]=$(k).value);o.branch=by('students',o.student).branch||db.branch||db.branches[0].id;
+ if(!o.academic||!o.grade||!o.student||!o.date)return alert('အချက်အလက် ပြည့်စုံအောင် ထည့်ပါ');
+ if(db.enrolls.some(x=>x.id!==editing&&x.student===o.student&&x.academic===o.academic))return alert('ဒီနှစ်အတွက် အပ်ပြီးသားပါ');
+ const room=by('rooms',o.room);
+ if(room.max&&db.enrolls.filter(x=>x.id!==editing&&x.academic===o.academic&&x.room===o.room).length>=+room.max)return alert('အခန်းပြည့်နေပါပြီ');
+ const items=readItems();if(items.length)o.items=items;
+ const paidDesc=new Set();db.receipts.filter(r=>r.student===o.student&&r.academic===o.academic).forEach(r=>r.lines.forEach(l=>paidDesc.add(l.desc)));
+ const offPaid=items.find(i=>i.on===false&&paidDesc.has(i.desc));if(offPaid)return alert('"'+offPaid.desc+'" ကို ငွေလက်ခံပြီးသားမို့ ဖြုတ်လို့မရပါ');
+ const skipPaid=items.map(i=>({i,m:Object.keys(i.skip||{}).find(m=>db.receipts.some(r=>r.student===o.student&&r.academic===o.academic&&r.lines.some(l=>l.desc===i.desc&&lm(r,l)===m)))})).find(x=>x.m);
+ if(skipPaid)return alert('"'+skipPaid.i.desc+'" ၏ '+monLabel(skipPaid.m)+' လ ကို ငွေလက်ခံပြီးသားမို့ မစားတဲ့လအဖြစ် ဖြုတ်လို့မရပါ');
+ o.plan=$('plan').value;o.lumpTotal=o.plan==='lump'?Math.round(+$('lumpTotal').value||0):0;
+ if(o.plan==='lump'&&o.lumpTotal<=0)return alert('အရစ်ကျအတွက် တစ်နှစ်စာ ကျောင်းလခ စုစုပေါင်းငွေ ထည့်ပါ');
+ if(editing){const old=by('enrolls',editing);
+  if((old.plan||'monthly')!==o.plan&&db.receipts.some(r=>r.student===old.student&&r.academic===old.academic))return alert('ငွေလက်ခံထားပြီးသားမို့ ပေးချေပုံ ပြောင်းလို့မရပါ');
+  if(o.plan==='lump'){const paid=ledger({...old,plan:'lump',lumpTotal:1e12}).find(x=>x.lump).paid;if(o.lumpTotal<paid)return alert('စုစုပေါင်းက ပေးပြီးသားငွေ ('+num(paid)+') ထက် နည်းလို့မရပါ')}}
+ if(editing)Object.assign(by('enrolls',editing),o);else db.enrolls.push({id:uid(),...o});
+ save();closeForm();
+}
+function delEnroll(id){
+ const e=by('enrolls',id);
+ if(db.receipts.some(r=>r.student===e.student&&r.academic===e.academic))return alert('ငွေလက်ခံထားပြီးသားမို့ ဖျက်လို့မရပါ');
+ if(confirm('ဖျက်မလား?')){db.enrolls=db.enrolls.filter(x=>x.id!==id);save();closeForm()}
+}
+
+/* cash receive */
+let cashE='',cashM=today().slice(0,7);
+const enrollName=e=>`${by('students',e.student).name} - ${by('grades',e.grade).name} (${by('academics',e.academic).name})`;
+/* လကောက်ခံမည့် အပိုင်းအခြား: စတင်လ → ပညာသင်နှစ်ပြီးဆုံးလ (မရောက်ခင်လအထိ) */
+const addMonth=(m,n)=>{let [y,x]=m.split('-').map(Number);x+=n;y+=Math.floor((x-1)/12);x=(x-1)%12+1;return y+'-'+String(x).padStart(2,'0')};
+function monthRange(e){
+ const a=by('academics',e.academic),fee=itemsOf(e).find(i=>i.desc==='School Fee');
+ let first=e.date.slice(0,7);
+ if(a.start&&a.start.slice(0,7)>first)first=a.start.slice(0,7);
+ if(fee&&fee.start)first=fee.start.slice(0,7);
+ return {first,end:a.end?a.end.slice(0,7):''};
+}
+const inRange=(e,m)=>{const r=monthRange(e);return m>=r.first&&(!r.end||m<r.end)};
+/* လအလိုက် နှုန်းထား + အရစ်ကျ (လစဉ် ကောက်ရန်/ပေးပြီး/ကျန် စာရင်း) */
+const LUMP='ကျောင်းလခ (အရစ်ကျ)';
+const lm=(r,l)=>l.lump?r.date.slice(0,7):(l.month||r.month);
+const monthAmt=(i,m)=>(i.months&&i.months[m]!==undefined&&i.months[m]!==''&&i.months[m]!==null)?+i.months[m]:+i.amount;
+function monthsBetween(first,end){const out=[];for(let m=first,n=0;n<24&&(end?m<end:n<12);m=addMonth(m,1),n++)out.push(m);return out}
+const monthsOfEnroll=e=>{const r=monthRange(e);return monthsBetween(r.first,r.end)};
+function monthsFor(aid,date){const a=by('academics',aid);if(!a.start)return [];let f=a.start.slice(0,7);if(date&&date.slice(0,7)>f)f=date.slice(0,7);return monthsBetween(f,a.end?a.end.slice(0,7):'')}
+function ledger(e,force){
+ const ms=monthsOfEnroll(e),first=ms[0],mine=db.receipts.filter(r=>r.student===e.student&&r.academic===e.academic),L=[];
+ const lump=e.plan==='lump'&&!force;
+ /* အရစ်ကျ = School Fee တစ်ခုတည်း။ ကျန် (ထမင်းဖိုး၊ other fee) တွေက လစဉ်ကောက် */
+ if(lump){
+  const tot=+e.lumpTotal||0;let paid=0;
+  mine.forEach(r=>r.lines.forEach(l=>{if(l.lump)paid+=+l.amount}));
+  if(tot>0)L.push({month:first||e.date.slice(0,7),desc:LUMP,due:tot,paid,remain:Math.max(0,tot-paid),lump:true});
+ }
+ const paidOf=(desc,m)=>{let t=0;mine.forEach(r=>r.lines.forEach(l=>{if(l.desc===desc&&(m===null||lm(r,l)===m))t+=+l.amount}));return t};
+ itemsOf(e).filter(i=>i.on!==false&&!(lump&&i.desc==='School Fee')).forEach(i=>{
+  if(i.once){
+   const amt=+i.amount;if(amt<=0||!first)return;
+   let dm=i.start?i.start.slice(0,7):first;if(!ms.includes(dm))dm=first;
+   const paid=paidOf(i.desc,null);L.push({month:dm,desc:i.desc,due:amt,paid,remain:Math.max(0,amt-paid),once:true});
+  }else ms.forEach(m=>{
+   if(i.free||(i.skip&&i.skip[m]))return;if(i.start&&m<i.start.slice(0,7))return;if(i.due&&m>i.due.slice(0,7))return;
+   const amt=monthAmt(i,m);if(amt<=0)return;
+   const paid=paidOf(i.desc,m);L.push({month:m,desc:i.desc,due:amt,paid,remain:Math.max(0,amt-paid)});
+  });
+ });
+ return L.sort((a,b)=>a.month<b.month?-1:a.month>b.month?1:(b.lump?1:0)-(a.lump?1:0));
+}
+function nextMonth(e){const x=ledger(e).find(x=>!x.lump&&x.remain>0);return x?x.month:''}
+function pickStudent(id){cashE=id;render()}
+function fullTog(c){const h=c.parentNode.nextElementSibling;h.value=c.checked?h.dataset.r:0;totals()}
+function allocate(){let rest=+$('alloc').value||0;document.querySelectorAll('.amt').forEach(i=>{if(i.dataset.l)return;let v;if(i.dataset.full){const f=+i.dataset.r;v=rest>=f?f:0;const c=i.previousElementSibling&&i.previousElementSibling.querySelector('input');if(c)c.checked=v>0}else v=Math.min(rest,+i.max);i.value=v;rest-=v});totals()}
+function cash(){
+ if(!adding){
+  $('main').innerHTML=`<div class="card">${head('Cash Receive','<button class="light" onclick="qrScan()">📷 QR Scan</button>'+addBtn('💵 Cash Receive'))}${grid(['Academic','Grade','Student','Date','Amount','Pay Amount','Discount','Note','Payment'],[...db.receipts].filter(vis).reverse().map(r=>[esc(by('academics',r.academic).name),esc(by('grades',r.grade).name),esc(by('students',r.student).name),r.date,num(r.total),num(r.net),num(r.discount),esc(r.note),payText(r),
+  btn('🖨','Print',`printR('${r.id}')`)+btn('🗑','Delete',`delR('${r.id}')`)]))}</div>`;return;
+ }
+ const e=by('enrolls',cashE),all=e.id?ledger(e):[],open=all.filter(x=>x.remain>0),lumpX=all.find(x=>x.lump),monthlyOpen=open.filter(x=>!x.lump),focus=monthlyOpen[0]?monthlyOpen[0].month:'';
+ $('main').innerHTML=`<div class="card">${head('Cash Receive')}<div class="grid">
+ ${field('Student (အမည်နဲ့ ရှာပါ)',`<div class="sp">${e.id?stuPick(e):''}<input id="sq" placeholder="🔍 ကျောင်းသားအမည် / Code ရိုက်ရှာပါ" autocomplete="off" oninput="stuSearch()" onfocus="stuSearch()" onkeydown="if(event.key==='Enter'&&scanResolve(this.value)){event.preventDefault()}"><div id="sres" class="sres"></div></div><button class="light" style="margin-top:8px" onclick="qrScan()">📷 QR Scan ဖတ်မည်</button><small style="display:block;color:#6b7280;margin-top:4px">QR scanner စက်ရှိရင် အပေါ်ကွက်ထဲ ဖတ်လိုက်ရုံပါပဲ</small>`)}
+ ${field('Pay Date',input('pdate',today(),'date'))}</div>
+ ${e.id&&!all.length?'<p>School Fee စာမျက်နှာမှာ အခကြေးငွေ အရင်သတ်မှတ်ပါ</p>':''}
+ ${lumpX?`<div class="grid"><div class="stat">တစ်နှစ်စာ ကျောင်းလခ စုစုပေါင်း<b>${num(lumpX.due)}</b></div><div class="stat">ပေးပြီး<b>${num(lumpX.paid)}</b></div><div class="stat">ကျန်ငွေ<b>${num(lumpX.remain)}</b></div></div><p><small>ကျောင်းလခ = အရစ်ကျစနစ် (အဆင်ပြေသလောက်ပေးနိုင်၊ စုစုပေါင်းပြည့်ရင် အလိုအလျောက်ပြီး)။ ထမင်းဖိုးနဲ့ other fee တွေကိုတော့ လစဉ်ကောက်ပါမယ်။</small></p>`:''}
+ ${e.id&&all.length&&!open.length?(lumpX?`<p><b>✅ ကျောင်းလခ အရစ်ကျ ${num(lumpX.due)} ကျပ် ပြည့်သွားပါပြီ။ လစဉ်ကောက်ရန်လည်း မကျန်တော့ပါ။</b></p>`:'<p><b>ဒီပညာသင်နှစ်အတွက် လခအားလုံး ပေးပြီးပါပြီ။ ပညာသင်နှစ် ပြီးဆုံးပါပြီ။</b></p>'):''}
+ ${monthlyOpen.length?`<p>ကောက်ခံမည့်လ (အလိုအလျောက်): <b>${monLabel(focus)}</b><br><small>အရစ်ကျပေးရင် "ပေးမည်" ကွက်ထဲက ပမာဏကို လျှော့ရေးပါ။ ကျန်ငွေက နောက်တစ်ခါ ပြန်ပေါ်ပါမယ်။ လကြိုပေးရင် နောက်လတွေရဲ့ ကွက်ထဲမှာ ရေးပါ။<br>🍚 ထမင်းဖိုးနဲ့ other fee တွေက အရစ်ကျမရပါ - တစ်လစာ အပြည့်ပေးမှ "အပြည့်ပေးမည်" ကို အမှန်ခြစ်ပါ။</small></p>
+ <div class="grid">${field('ယခုလက်ခံမည့် စုစုပေါင်းငွေ (လစဉ်ကောက်ရန်များကို လအစဉ်လိုက် အလိုအလျောက်ခွဲရန်)','<input id="alloc" type="number" min="0">')}<div><label>&nbsp;</label><button type="button" class="light" onclick="allocate()">အလိုအလျောက်ခွဲမည်</button></div></div>`:''}
+ ${open.length?table(['လ','Description','ကျန်ငွေ','ပေးမည်'],open.map((x,i)=>[x.lump?'အရစ်ကျ':monLabel(x.month),esc(x.desc),num(x.remain)+(x.paid?` <small>(ပေးပြီး ${num(x.paid)} / ${num(x.due)})</small>`:''),(!x.lump&&x.desc!=='School Fee')?`<label class="ck"><input type="checkbox" ${x.month===focus?'checked':''} onchange="fullTog(this)"> အပြည့်ပေးမည်</label><input class="amt" type="hidden" data-full="1" data-r="${x.remain}" data-i="${i}" value="${x.month===focus?x.remain:0}">`:`<input class="amt" type="number" min="0" max="${x.remain}" data-i="${i}" ${x.lump?'data-l="1" value="0"':`value="${x.month===focus?x.remain:0}"`} oninput="totals()">`])):''}
+ <div class="grid">${field('Discount','<input id="disc" type="number" min="0" value="0" oninput="totals()">')}${field('Discount Note',input('note',''))}</div>
+ <p id="sum"></p><div class="grid">${db.methods.map(m=>field(esc(m.name)+' ဖြင့်ရငွေ',`<input class="pay" data-m="${m.id}" type="number" min="0" oninput="totals()">`)).join('')}</div>
+ <div class="foot"><button onclick="saveCash()">Save</button><button class="light" onclick="closeForm()">Cancel</button></div></div>`;
+ totals();
+}
+const freeLunch=r=>{const e=db.enrolls.find(x=>x.student===r.student&&x.academic===r.academic);if(!e)return false;const i=itemsOf(e).find(i=>/lunch|ထမင်း/i.test(i.desc));return !!(i&&i.free&&i.on!==false)};
+const FREE_NOTE='🍚 Lunch Fee - ကျောင်းမှ ကြွေးထားသည် (Free)';
+const payText=r=>r.pays.map(p=>`${esc(by('methods',p.method).name)} ${num(p.amount)}`).join(', ');
+function calc(){
+ const e=by('enrolls',cashE),open=e.id?ledger(e).filter(x=>x.remain>0):[];
+ const lines=[...document.querySelectorAll('.amt')].map(i=>({x:open[+i.dataset.i],v:Math.round(+i.value||0)})).filter(o=>o.x&&o.v>0).map(o=>({desc:o.x.desc,amount:o.v,month:o.x.month,remain:o.x.remain,bal:o.x.remain-o.v,lump:!!o.x.lump}));
+ const total=lines.reduce((t,l)=>t+l.amount,0),discount=+$('disc').value||0;
+ const pays=[...document.querySelectorAll('.pay')].map(i=>({method:i.dataset.m,amount:+i.value||0})).filter(p=>p.amount);
+ return {lines,total,discount,net:total-discount,pays,paid:pays.reduce((t,p)=>t+p.amount,0)};
+}
+function totals(){const c=calc();$('sum').innerHTML=`Total: <b>${num(c.total)}</b> | Net: <b>${num(c.net)}</b> | ထည့်ထားသောငွေ: <b>${num(c.paid)}</b>`}
+function saveCash(){
+ const e=by('enrolls',cashE),c=calc(),date=$('pdate').value;
+ if(!e.id||!c.lines.length||!date)return alert('ကျောင်းသား၊ ရက်စွဲ၊ ပေးမည့်ပမာဏ ထည့်ပါ');
+ if(c.lines.some(l=>l.amount>l.remain))return alert('ပေးမည့်ပမာဏက ကျန်ငွေထက် မကျော်ရပါ');
+ if(c.lines.some(l=>!l.lump&&l.desc!=='School Fee'&&l.amount!==l.remain))return alert('ထမင်းဖိုး/other fee တွေက အရစ်ကျမရပါ၊ တစ်လစာ အပြည့်ပေးရပါမယ်');
+ if(c.discount<0||c.discount>c.total||c.pays.some(p=>p.amount<0))return alert('ငွေပမာဏ မှားနေပါတယ်');
+ if(c.paid!==c.net)return alert(`Payment စုစုပေါင်းက ${num(c.net)} ဖြစ်ရပါမယ်`);
+ const r={id:uid(),no:db.receipts.reduce((m,x)=>Math.max(m,x.no),0)+1,student:e.student,academic:e.academic,grade:e.grade,branch:e.branch,month:c.lines[0].month,date,
+ lines:c.lines.map(l=>({desc:l.desc,amount:l.amount,month:l.month,bal:l.bal,lump:l.lump})),total:c.total,discount:c.discount,net:c.net,note:$('note').value,pays:c.pays};
+ db.receipts.push(r);cashE='';save();closeForm();
+ if(confirm('သိမ်းပြီးပါပြီ။ ဘောင်ချာ ထုတ်မလား?'))printR(r.id);
+}
+function delR(id){if(confirm('ဒီဘောင်ချာကို ဖျက်မလား?')){db.receipts=db.receipts.filter(r=>r.id!==id);save();render()}}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monLabel=m=>MON[+m.slice(5,7)-1]+'-'+m.slice(2,4);
+const dmy=d=>d?d.slice(8,10)+'-'+MON[+d.slice(5,7)-1]+'-'+d.slice(0,4):'';
+function printR(id){
+ const r=by('receipts',id),s=by('students',r.student),kv=(k,v)=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`;
+ $('print').innerHTML=`<div class="bar"><button onclick="window.print()">🖨 Print</button><button onclick="saveImg('${r.id}')">🖼 ပုံသိမ်း/Share</button><button class="light" onclick="closePrint()">Close</button></div>
+ <div class="paper">${logo()}<h3 style="text-align:center;margin:6px 0 14px">${esc(db.school)}${branchName(r.branch)?' - '+esc(branchName(r.branch)):''}<br>Receive Invoice</h3>
+ ${kv('Name',esc(s.name))}${kv('Father',esc(s.father))}${kv('Date Of Birth',dmy(s.birth))}${kv('Class',esc(by('grades',r.grade).name))}${kv('Pay Date',dmy(r.date))}
+ <table style="margin-top:10px"><tr><th>Description</th><th class="n">Amount</th></tr>${r.lines.map(l=>`<tr><td>${esc(l.desc)}${l.lump?'':' - '+monLabel(lm(r,l))}${l.bal>0?` <small>(ကျန် ${num(l.bal)})</small>`:(l.lump?' <small>(ပြည့်စုံပြီ)</small>':'')}</td><td class="n">${Number(l.amount).toFixed(2).replace(/\B(?=(\d{3})+\.)/g,',')}</td></tr>`).join('')}</table>
+ <div style="border-top:1px solid #333;margin-top:6px;padding-top:6px">${kv('Total Amount:',num(r.total)+'.00')}${kv('Discount:',num(r.discount)+'.00')}${kv('<b>Net Amount:</b>','<b>'+num(r.net)+'.00</b>')}${kv('Payment',payText(r))}</div>
+ ${freeLunch(r)?`<p style="margin-top:10px;padding:6px 10px;border:1px dashed #0d9488;border-radius:8px;text-align:center"><b>${FREE_NOTE}</b></p>`:''}<p style="text-align:center;margin-top:16px">ကျေးဇူးတင်ပါသည်။</p></div>`;
+ $('print').classList.add('show');
+}
+/* Print မရတဲ့ browser များအတွက် ဘောင်ချာကို ပုံအဖြစ် ထုတ်ပေး (Share / Download) */
+function receiptCanvas(r){
+ const s=by('students',r.student),F='Poppins,Pyidaungsu,"Myanmar Text",sans-serif',W=480,P=28,K=2;
+ const money=n=>Number(n).toFixed(2).replace(/\B(?=(\d{3})+\.)/g,',');
+ const draw=(c,img)=>{
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,c.height/K);x.fillStyle='#222';let y=24;
+  if(img){x.save();x.beginPath();x.arc(W/2,y+45,45,0,7);x.clip();x.drawImage(img,W/2-45,y,90,90);x.restore()}
+  y+=112;x.textAlign='center';x.font='bold 20px '+F;
+  x.fillText(db.school+(branchName(r.branch)?' - '+branchName(r.branch):''),W/2,y);y+=28;x.fillText('Receive Invoice',W/2,y);y+=34;
+  const kv=(k,v,b)=>{x.font=(b?'bold ':'')+'16px '+F;x.textAlign='left';x.fillText(k,P,y);x.textAlign='right';x.fillText(v,W-P,y);y+=28};
+  kv('Name',s.name||'');kv('Father',s.father||'');kv('Date Of Birth',dmy(s.birth));kv('Class',by('grades',r.grade).name||'');kv('Pay Date',dmy(r.date));
+  y+=6;kv('Description','Amount',1);x.fillRect(P,y-20,W-2*P,1);
+  r.lines.forEach(l=>kv(l.desc+(l.lump?'':' - '+monLabel(lm(r,l)))+(l.bal>0?' (ကျန် '+num(l.bal)+')':(l.lump?' (ပြည့်စုံပြီ)':'')),money(l.amount)));
+  x.fillRect(P,y-18,W-2*P,2);y+=8;
+  kv('Total Amount:',money(r.total));kv('Discount:',money(r.discount));kv('Net Amount:',money(r.net),1);
+  kv('Payment',r.pays.map(p=>by('methods',p.method).name+' '+num(p.amount)).join(', '));
+  if(freeLunch(r)){y+=12;x.textAlign='center';x.font='bold 15px '+F;x.fillText(FREE_NOTE,W/2,y);y+=10}
+  y+=14;x.textAlign='center';x.font='16px '+F;x.fillText('ကျေးဇူးတင်ပါသည်။',W/2,y);return y+30;
+ };
+ return new Promise(res=>{
+  const img=new Image();
+  const go=im=>{const t=document.createElement('canvas');t.width=W*K;t.height=2000*K;t.getContext('2d').scale(K,K);
+   const h=draw(t,im);const c=document.createElement('canvas');c.width=W*K;c.height=h*K;c.getContext('2d').scale(K,K);draw(c,im);res(c)};
+  img.onload=()=>go(img);img.onerror=()=>go(null);img.src=db.logo||DEFAULT_LOGO;
+ });
+}
+async function saveImg(id){
+ const r=by('receipts',id),c=await receiptCanvas(r),name='invoice-'+r.no+'.png';
+ c.toBlob(async blob=>{
+  const f=new File([blob],name,{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ },'image/png');
+}
+function closePrint(){$('print').classList.remove('show','cards');$('print').innerHTML=''}
+
+/* reports */
+const monthStart=()=>today().slice(0,8)+'01';
+let rep={mode:'range',from:monthStart(),to:today(),month:today().slice(0,7),academic:'',enroll:''};
+function summary(list){
+ const t={net:0,discount:0,m:{}};
+ list.forEach(r=>{t.net+=r.net;t.discount+=r.discount;r.pays.forEach(p=>t.m[p.method]=(t.m[p.method]||0)+p.amount)});
+ return t;
+}
+const inAc=x=>vis(x)&&(!rep.academic||x.academic===rep.academic);
+/* ရွေးထားသော ကြည့်ပုံအလိုက် စာရင်းထဲ ပါမပါ */
+const rhas=(r,m)=>r.lines.some(l=>lm(r,l)===m);
+/* လအလိုက်ကြည့်ရင် ဘောင်ချာတစ်ခုထဲက အဲဒီလပိုင်းကိုပဲ အချိုးကျ ယူ */
+function partOf(r,m){const ls=r.lines.filter(l=>lm(r,l)===m),t=ls.reduce((x,l)=>x+ +l.amount,0),f=r.total>0?t/r.total:1;return {...r,lines:ls,total:t,net:Math.round(r.net*f),discount:Math.round(r.discount*f),pays:r.pays.map(p=>({...p,amount:Math.round(p.amount*f)}))}}
+const match=r=>inAc(r)&&(rep.mode==='month'?rhas(r,rep.month):r.date>=rep.from&&r.date<=rep.to);
+const repList=()=>db.receipts.filter(match).map(r=>rep.mode==='month'?partOf(r,rep.month):r);
+const monthsTxt=r=>[...new Set(r.lines.map(l=>lm(r,l)))].map(monLabel).join(', ');
+function unpaid(){
+ return db.enrolls.filter(inAc).map(e=>({e,x:ledger(e).find(x=>x.month===rep.month&&x.desc==='School Fee'&&x.remain>0)})).filter(o=>o.x);
+}
+const setRange=(a,b)=>{rep.from=a;rep.to=b;render()};
+function quick(k){
+ const t=today(),d=new Date(t+'T00:00:00'),f=x=>new Date(x-x.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ if(k==='today')return setRange(t,t);
+ if(k==='week'){const w=new Date(d);w.setDate(d.getDate()-6);return setRange(f(w),t)}
+ if(k==='month')return setRange(monthStart(),t);
+ if(k==='last'){const a=new Date(d.getFullYear(),d.getMonth()-1,1),b=new Date(d.getFullYear(),d.getMonth(),0);return setRange(f(a),f(b))}
+}
+const modeSel=()=>field('ကြည့်ပုံ',`<select onchange="rep.mode=this.value;render()"><option value="range">ရက်စွဲအပိုင်းအခြားအလိုက် (ငွေလက်ခံသည့်ရက်)</option><option value="month" ${rep.mode==='month'?'selected':''}>ကျောင်းလခ ဘယ်လအတွက်လဲ</option><option value="student" ${rep.mode==='student'?'selected':''}>ကျောင်းသားတစ်ယောက်ချင်း</option></select>`);
+function report(){
+ if(rep.mode==='student')return studentReport();
+ const all=db.receipts.filter(inAc),list=repList(),t=summary(list);
+ const months=[...new Set(rep.mode==='month'?all.flatMap(r=>r.lines.map(l=>lm(r,l))):all.map(r=>r.date.slice(0,7)))].sort();
+ const rowsFor=mo=>rep.mode==='month'?all.filter(r=>rhas(r,mo)).map(r=>partOf(r,mo)):all.filter(r=>r.date.slice(0,7)===mo);
+ const when=rep.mode==='month'?field('လ',`<input type="month" value="${rep.month}" onchange="rep.month=this.value;render()">`):
+  field('ရက်စွဲ မှ',`<input type="date" value="${rep.from}" max="${rep.to}" onchange="rep.from=this.value;render()">`)+field('ရက်စွဲ ထိ',`<input type="date" value="${rep.to}" min="${rep.from}" onchange="rep.to=this.value;render()">`);
+ $('main').innerHTML=`<div class="card"><h3>လစဉ်စာရင်း - ${scope()}</h3><div class="grid">
+ ${field('Academic',`<select onchange="rep.academic=this.value;render()">${opts('academics',rep.academic)}</select>`)}${modeSel()}${when}</div>
+ ${rep.mode==='range'?`<p><button class="light" onclick="quick('today')">ယနေ့</button><button class="light" onclick="quick('week')">ရက် ၇ ရက်</button><button class="light" onclick="quick('month')">ဒီလ</button><button class="light" onclick="quick('last')">ပြီးခဲ့သောလ</button></p>`:''}
+ <div class="grid">${db.methods.map(m=>`<div class="stat">${esc(m.name)}<b>${num(t.m[m.id])}</b></div>`).join('')}<div class="stat">စုစုပေါင်းရငွေ<b>${num(t.net)}</b></div><div class="stat">Discount<b>${num(t.discount)}</b></div><div class="stat">ဘောင်ချာအရေအတွက်<b>${list.length}</b></div></div>
+ <button class="light" onclick="csv()">Excel (CSV) ထုတ်ရန်</button></div>
+ <div class="card"><h4>ငွေပေးပြီးသူများ</h4>${table(['Pay Date','လ','Student','Grade','အကြောင်းအရာ',...db.methods.map(m=>esc(m.name)),'Net'],[...list].sort((a,b)=>a.date<b.date?-1:1).map(r=>[r.date,monthsTxt(r),esc(by('students',r.student).name),esc(by('grades',r.grade).name),r.lines.map(l=>esc(l.desc)).join(', '),...db.methods.map(m=>num(summary([r]).m[m.id])),num(r.net)]))}</div>
+ ${rep.mode==='month'?`<div class="card"><h4>School Fee မပေးရသေးသူများ</h4>${table(['Student','Grade','Phone','ကျန်ငွေ',''],unpaid().map(o=>{const s=by('students',o.e.student);return [esc(s.name),esc(by('grades',o.e.grade).name),esc(s.phone),num(o.x.remain),o.x.paid>0?'အရစ်ကျ (ပေးပြီး '+num(o.x.paid)+')':'မပေးရသေးပါ']}))}</div>`:''}
+ <div class="card"><h4>လအလိုက် အနှစ်ချုပ်</h4>${table(['လ',...db.methods.map(m=>esc(m.name)),'စုစုပေါင်း'],months.map(mo=>{const s=summary(rowsFor(mo));return [mo,...db.methods.map(m=>num(s.m[m.id])),num(s.net)]}))}</div>`;
+}
+/* ကျောင်းသားတစ်ယောက်ချင်း ပေးထားသောလများ */
+function studentReport(){
+ const es=db.enrolls.filter(inAc),e=es.find(x=>x.id===rep.enroll)||{};
+ let body='';
+ if(e.id){
+  const mine=db.receipts.filter(r=>r.student===e.student&&r.academic===e.academic).sort((a,b)=>a.date<b.date?-1:1),L=ledger(e),lx=L.find(x=>x.lump),M=L.filter(x=>!x.lump),rows=[];
+  let full=0,part=0,none=0;
+  monthsOfEnroll(e).forEach(m=>{
+   const xs=M.filter(x=>x.month===m);if(lx&&!xs.length)return;
+   const due=xs.reduce((t,x)=>t+x.due,0),paid=xs.reduce((t,x)=>t+x.paid,0),rem=due-paid;
+   const dates=[...new Set(mine.filter(r=>r.lines.some(l=>!l.lump&&lm(r,l)===m)).map(r=>r.date))].join(', ');
+   let st='-';if(xs.length){if(rem<=0){full++;st='<span class="badge">ပေးပြီး</span>'}else if(paid>0){part++;st='<b style="color:#c47a00">အရစ်ကျ</b>'}else{none++;st='<b style="color:#d9632c">မပေးရသေးပါ</b>'}}
+   rows.push([monLabel(m),num(due),num(paid),num(rem),st,dates]);
+  });
+  const t=summary(mine),balance=L.reduce((x,l)=>x+l.remain,0),pc=lx&&lx.due?Math.min(100,Math.round(lx.paid*100/lx.due)):0;
+  body=`${lx?`<h4>ကျောင်းလခ (အရစ်ကျ)</h4><div class="grid"><div class="stat">စုစုပေါင်း ပေးရမည်<b>${num(lx.due)}</b></div><div class="stat">ပေးပြီး<b>${num(lx.paid)} (${pc}%)</b></div><div class="stat">ကျန်ငွေ<b>${num(lx.remain)}</b></div><div class="stat">အခြေအနေ<b>${lx.remain<=0&&lx.due?'ပြည့်စုံပြီ':'အရစ်ကျ ဆက်ပေးနေ'}</b></div></div>`:''}
+  <div class="grid">${!lx||rows.length?`<div class="stat">ပေးပြီးလ<b>${full} / ${rows.length}</b></div><div class="stat">အရစ်ကျ ကျန်နေသောလ<b>${part}</b></div><div class="stat">မပေးရသေးလ<b>${none}</b></div>`:''}<div class="stat">ကျန်ငွေ စုစုပေါင်း<b>${num(balance)}</b></div>${db.methods.map(m=>`<div class="stat">${esc(m.name)}<b>${num(t.m[m.id])}</b></div>`).join('')}<div class="stat">စုစုပေါင်း<b>${num(t.net)}</b></div></div>
+  ${rows.length?`<h4>လအလိုက် ${lx?'ထမင်းဖိုးနှင့် အခြားအခကြေးငွေ':'ကျောင်းလခ'}</h4>${table(['လ','ကောက်ရန်','ပေးပြီး','ကျန်ငွေ','အခြေအနေ','ပေးသည့်ရက်'],rows)}`:''}
+  <h4>ပေးခဲ့သမျှ ဘောင်ချာများ</h4>${table(['No','Pay Date','လ','အကြောင်းအရာ','Discount','Net','Payment'],mine.map(r=>[r.no,r.date,monthsTxt(r),r.lines.map(l=>esc(l.desc)+(l.bal>0?' (ကျန် '+num(l.bal)+')':'')).join(', '),num(r.discount),num(r.net),payText(r)]))}`;
+ }
+ $('main').innerHTML=`<div class="card"><h3>လစဉ်စာရင်း - ${scope()}</h3><div class="grid">${field('Academic',`<select onchange="rep.academic=this.value;rep.enroll='';render()">${opts('academics',rep.academic)}</select>`)}${modeSel()}
+ ${field('ကျောင်းသား',`<select onchange="rep.enroll=this.value;render()"><option value="">-- ရွေးပါ --</option>${es.map(x=>`<option value="${x.id}" ${x.id===rep.enroll?'selected':''}>${esc(enrollName(x))}</option>`).join('')}</select>`)}</div>${body}</div>`;
+}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
+function csv(){
+ const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const rows=[['Pay Date','Fee Month','Student','Grade',...db.methods.map(m=>m.name),'Discount','Net'],...repList().map(r=>[r.date,monthsTxt(r),by('students',r.student).name,by('grades',r.grade).name,...db.methods.map(m=>summary([r]).m[m.id]||0),r.discount,r.net])];
+ download(`report-${rep.mode==='month'?rep.month:rep.from+'_'+rep.to}.csv`,'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'));
+}
+
+/* backup */
+/* 5 ရက်နေ့ကျော် မပေးရသေးသူများ alarm */
+function overdueList(){
+ const t=today(),cur=t.slice(0,7),day=+t.slice(8,10),out=[];
+ db.enrolls.filter(vis).forEach(e=>{
+  const L=ledger(e).filter(x=>x.desc==='School Fee'&&x.remain>0&&x.month<=cur&&!(x.month===cur&&day<=db.dueDay)&&!(x.month===e.date.slice(0,7)&&+e.date.slice(8,10)>db.dueDay));
+  if(L.length)out.push({e,months:L.map(x=>x.month),amount:L.reduce((t,x)=>t+x.remain,0),partial:L.some(x=>x.paid>0)});
+ });
+ return out;
+}
+const phoneOf=s=>s.phone||(s.contacts&&s.contacts[0]&&s.contacts[0].phone)||'';
+const msgText=o=>{const s=by('students',o.e.student);return `${db.school} - ${s.name} ၏ ${o.months.map(monLabel).join(', ')} လအတွက် ကျောင်းလခ ${num(o.amount)} ကျပ်ကို ${db.dueDay} ရက်နေ့ကျော်လွန်နေပါပြီ။ ပေးဆောင်ပေးပါရန် အကြောင်းကြားအပ်ပါသည်။`};
+function payNow(id){page='cash';cashE=id;cashM=nextMonth(by('enrolls',id));adding=true;render()}
+function copyMsg(id){
+ const o=overdueList().find(x=>x.e.id===id);if(!o)return;
+ const t=msgText(o);
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Copy ပြီးပါပြီ')).catch(()=>prompt('Copy ကူးပါ',t));
+}
+function overdue(){
+ const list=overdueList();
+ $('main').innerHTML=`<div class="card">${head('မပေးရသေးသူများ (ကျောင်းလခ) - '+scope())}
+ <p>လတိုင်း <b>${db.dueDay} ရက်နေ့</b> နောက်ဆုံးထားပြီး၊ ကျော်လွန်ပြီး မပေးရသေးသူ <b>${list.length}</b> ဦး ရှိပါတယ်။ (ရက်သတ်မှတ်ချက်ကို Backup/Settings မှာ ပြောင်းနိုင်ပါတယ်)</p>
+ ${table(['Student','Grade','Phone','မပေးရသေးသည့်လ','ပေးရန်ကျန်ငွေ',''],list.map(o=>{const s=by('students',o.e.student),ph=phoneOf(s),clean=ph.replace(/[^0-9+]/g,'');return [esc(s.name),esc(by('grades',o.e.grade).name),clean?`<a href="tel:${clean}">${esc(ph)}</a>`:'',o.months.map(monLabel).join(', ')+(o.partial?' (အရစ်ကျ ကျန်)':''),num(o.amount),
+  (clean?`<a href="sms:${clean}?body=${encodeURIComponent(msgText(o))}"><button class="light" type="button">📩 Message</button></a>`:'')+`<button class="light" onclick="copyMsg('${o.e.id}')">Copy</button><button onclick="payNow('${o.e.id}')">ငွေကောက်ရန်</button>`]}))}</div>`;
+}
+/* ပညာသင်နှစ်အသစ် (Dec-2026 → Apr-2027) + Grade 1-5 school fee + အတန်းတစ်ခုကို ၁၀ ယောက်စီ အပ် */
+function seedYear(){
+ const START='2026-12-01',END='2027-04-01',NAME='2026-2027 ပညာသင်နှစ် (Dec-Apr)';
+ if(db.academics.some(a=>a.start===START&&a.end===END))return alert('ဒီပညာသင်နှစ် (Dec-2026 → Apr-2027) ရှိပြီးသားပါ');
+ const br=db.branch||db.branches[0].id;
+ if(!confirm(`ပညာသင်နှစ်အသစ် + Grade 1-5 school fee + ကျောင်းသား ၅၀ (အတန်းတစ်ခု ၁၀ ယောက်) ကို "${branchName(br)}" ထဲ ထည့်မလား?\n(အမည်တွေက ယာယီအမည်ပါ၊ နောက်မှ Students မှာ ပြင်နိုင်ပါတယ်)`))return;
+ const ac={id:uid(),name:NAME,start:START,end:END};db.academics.push(ac);
+ const fees=[90000,95000,100000,105000,110000];
+ for(let n=1;n<=5;n++){
+  let g=db.grades.find(x=>new RegExp('^g(ra|ar)de\\s*'+n+'$','i').test(x.name.trim()));
+  if(!g){g={id:uid(),name:'Grade '+n};db.grades.push(g)}
+  let rm=db.rooms.find(x=>x.name==='Grade '+n+' Room'&&x.branch===br);
+  if(!rm){rm={id:uid(),name:'Grade '+n+' Room',max:40,branch:br};db.rooms.push(rm)}
+  db.fees.push({id:uid(),academic:ac.id,grade:g.id,items:[
+   {desc:'School Fee',amount:fees[n-1],once:false,start:START,due:END},
+   {desc:'Lunch Fee',amount:35000,once:false,start:START,due:END},
+   {desc:'Name Card',amount:2000,once:true,start:START,due:'2026-12-31'},
+   {desc:'Registration',amount:30000,once:true,start:START,due:'2026-12-31'},
+   {desc:'Ferry',amount:0,once:false,start:START,due:END}]});
+  for(let i=1;i<=10;i++){
+   const st={id:uid(),code:`G${n}-${String(i).padStart(2,'0')}`,name:`Grade ${n} Student ${String(i).padStart(2,'0')}`,gender:i%2?'Male':'Female',birth:`${2020-(n-1)}-06-15`,reg:'2026-12-01',father:'',mother:'',address:'',phone:'',contacts:[],photo:'',branch:br};
+   db.students.push(st);
+   db.enrolls.push({id:uid(),academic:ac.id,grade:g.id,student:st.id,room:rm.id,date:START,branch:br});
+  }
+ }
+ save();alert('ထည့်ပြီးပါပြီ။ Enrollment စာမျက်နှာမှာ ကြည့်ပါ');go('enroll');
+}
+function setLogo(inp){
+ const f=inp.files[0];inp.value='';
+ pick(f,u=>{db.logo=u;save();render()});
+}
+function backup(){
+ $('main').innerHTML=`<div class="card"><h3>Settings / Backup</h3>${field('ကျောင်းအမည် (ဘောင်ချာတွင်ပေါ်မည်)',input('school',db.school))}${db.branches.map((b,i)=>field('ကျောင်းခွဲ '+(i+1)+' အမည်',input('br'+i,b.name))).join('')}${field('ကျောင်းခွဲအသစ် ထည့်ရန် (အမည်)',input('brnew',''))}${field('ကျောင်းလခ နောက်ဆုံးရက် (လတိုင်း)',input('dueDay',db.dueDay,'number'))}${field('ကျောင်း Logo',`<div style="display:flex;gap:12px;align-items:center">${logo()}<button type="button" onclick="$('logoIn').click()">🖼 Logo ရွေးရန်</button>${db.logo?'<button type="button" class="light" onclick="db.logo=\'\';save();render()">မူလ logo ပြန်ထားရန်</button>':''}</div>`)}
+ <button class="light" type="button" onclick="seedYear()">➕ ပညာသင်နှစ်အသစ် (Dec-2026 → Apr-2027) + Grade 1-5 + ကျောင်းသား ၅၀ ထည့်ရန်</button><br>
+ <button onclick="db.branches.forEach((b,i)=>b.name=$('br'+i).value.trim()||b.name);if($('brnew').value.trim())db.branches.push({id:uid(),name:$('brnew').value.trim()});db.school=$('school').value;db.dueDay=Math.min(28,Math.max(1,+$('dueDay').value||5));save();render();alert('သိမ်းပြီး')">Save</button>
+ <p>Data က ဒီစက်၊ ဒီ browser ထဲမှာပဲ ရှိပါတယ်။ နေ့တိုင်း Backup ထုတ်ပါ။</p>
+ <button onclick="download('backup-'+today()+'.json',JSON.stringify(db))">Backup ထုတ်ရန်</button>
+ <p>Backup ပြန်သွင်းရန် <input type="file" accept=".json" onchange="restore(this.files[0])"></p></div>`;
+}
+async function restore(file){
+ try{const d=JSON.parse(await file.text());if(!Array.isArray(d.receipts)||!Array.isArray(d.students))throw 0;
+ if(confirm('လက်ရှိ data ကို အစားထိုးမလား?')){const keep=db.users;db=Object.assign(blank(),d);if(!Array.isArray(db.users)||!db.users.length)db.users=keep;migrate();save();render()}}catch(e){alert('Backup ဖိုင် မမှန်ပါ')}
+}
+
+const menu=[['STUDENT'],['students','Students','students'],['ACADEMIC'],['fees','School Fee','fees'],['enroll','Enrollment','enroll'],['cards','ကျောင်းသားကဒ်','card'],['cash','Cash Receive','cash'],['report','လစဉ်စာရင်း','report'],['lunch','ထမင်းစားသူ','lunch'],['export','Excel Export','excel'],['overdue','မပေးရသေးသူ','overdue'],['SET UP'],['academics','Academic','academics'],['grades','Grade','grades'],['rooms','Room','rooms'],['methods','Payment','methods'],['backup','Backup','backup'],['users','User Accounts','users']];
+const views={fees,enroll,cash,report,overdue,backup,export:exportPage,lunch:lunchPage,cards:cardsPage,users:usersPage};
+function go(p){if(!can(p)){alert('ဒီစာမျက်နှာကို ကြည့်ခွင့်မရှိပါ');return}page=p;editing=null;adding=false;cashE='';render()}
+function render(){
+ if(!can(page)){const f=menu.find(m=>m[1]&&can(m[0]));page=f?f[0]:'students'}
+ $('nav').innerHTML=`<div class="brand" style="cursor:pointer" title="Logo ပြောင်းရန် နှိပ်ပါ" onclick="if(isAdmin())$('logoIn').click()">${logo()}<span class="bn">${esc(db.school)}</span></div>`+visMenu().map(([k,l,i])=>l?`<a class="${k===page?'on':''}" onclick="go('${k}')"><span class="ic">${svg(i)}</span><span class="lb">${l}</span></a>`:`<h4>${k}</h4>`).join('');
+ $('avatar').innerHTML=logo();const cm=menu.find(m=>m[0]===page);$('ptitle').textContent=cm?cm[1]:'';
+ forms[page]?master(page):views[page]();
+ $('branchSel').innerHTML='<option value="">ကျောင်းခွဲအားလုံး</option>'+db.branches.map(b=>`<option value="${b.id}" ${b.id===db.branch?'selected':''}>${esc(b.name)}</option>`).join('');
+ const od=overdueList().length;
+ $('bell').innerHTML=svg('bell')+(od?`<b class="cnt">${od}</b>`:'');
+ $('bell').style.display=can('overdue')?'':'none';
+ const lk=ME&&ME.role!=='admin'&&ME.branch;$('branchSel').disabled=!!lk;$('meBtn').innerHTML=svg('user')+'<span class="mn">'+esc(ME?ME.name:'')+' <small>'+(ME&&ME.role==='admin'?'Admin':'User')+'</small></span>';
+ if(od&&page!=='overdue'&&!adding&&can('overdue'))$('main').insertAdjacentHTML('afterbegin',`<div class="alarm"><span>⚠️ ကျောင်းလခ ${db.dueDay} ရက်နေ့ကျော်လွန်ပြီး မပေးရသေးသူ <b>${od}</b> ဦး ရှိနေပါတယ်။</span><a onclick="go('overdue')">ကြည့်ရန်</a></div>`);
+}
+/* ===== Icons ===== */
+const IC={
+ students:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ fees:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M12 10h.01"/>',
+ enroll:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+ cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+ report:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
+ excel:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13l4 5M13 13l-4 5"/>',
+ overdue:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ academics:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ grades:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+ rooms:'<path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/>',
+ methods:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+ backup:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ lunch:'<path d="M7 2v9a2 2 0 0 0 2 2v9M5 2v6M9 2v6M17 22V2c-2 1-4 4-4 8s2 4 4 4"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ card:'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 16c.8-2 2.3-3 4-3s3.2 1 4 3M8 20h8"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'
+};
+const svg=n=>`<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]||''}</svg>`;
+
+/*XL-START*/
+/* ===== Minimal .xlsx writer (no library needed) ===== */
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=-1;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^-1)>>>0};
+const U8=new TextEncoder();
+function zip(files){
+ const parts=[],cd=[];let off=0,n=0;
+ const w16=v=>[v&255,(v>>8)&255],w32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255];
+ files.forEach(f=>{
+  const nm=U8.encode(f.name),d=f.data,crc=crc32(d),sz=w32(d.length);
+  const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...w32(crc),...sz,...sz,...w16(nm.length),0,0]);
+  parts.push(lh,nm,d);
+  cd.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...w32(crc),...sz,...sz,...w16(nm.length),0,0,0,0,0,0,0,0,0,0,0,0,...w32(off)]),nm);
+  off+=lh.length+nm.length+d.length;n++;
+ });
+ const cs=cd.reduce((t,x)=>t+x.length,0);
+ return new Blob([...parts,...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...w16(n),...w16(n),...w32(cs),...w32(off),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function colL(n){let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+const xe=v=>String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const XH=a=>Object.assign(a,{hd:1}),XT=a=>Object.assign(a,{tot:1}),XTI=a=>Object.assign(a,{ttl:1});
+function sheetXml(sh){
+ let hr=0;
+ const rows=sh.rows.map((r,ri)=>{
+  if(r.hd&&!hr)hr=ri+1;
+  const cells=r.map((v,ci)=>{
+   if(r.ttl&&ci)return '';
+   const ref=colL(ci)+(ri+1),num=typeof v==='number';
+   const st=r.ttl?2:r.hd?1:r.tot?(num?4:5):(num?3:0);
+   if(v===''||v==null)return `<c r="${ref}" s="${st}"/>`;
+   if(num)return `<c r="${ref}" s="${st}"><v>${isFinite(v)?v:0}</v></c>`;
+   return `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+  }).join('');
+  return `<row r="${ri+1}"${r.ttl?' ht="26" customHeight="1"':r.hd?' ht="22" customHeight="1"':''}>${cells}</row>`;
+ }).join('');
+ const pane=hr&&hr<=4?`<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${hr}" topLeftCell="A${hr+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`:'<sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>';
+ const cols=sh.widths&&sh.widths.length?`<cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:'';
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${pane}${cols}<sheetData>${rows}</sheetData></worksheet>`;
+}
+const XSTY=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF134E4A"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D9488"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE6FFFB"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD9DCF0"/></left><right style="thin"><color rgb="FFD9DCF0"/></right><top style="thin"><color rgb="FFD9DCF0"/></top><bottom style="thin"><color rgb="FFD9DCF0"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="3" fontId="3" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/></cellXfs></styleSheet>`;
+function buildXlsx(sheets){
+ const used=new Set();
+ sheets=sheets.map((s,i)=>{let n=String(s.name||'Sheet'+(i+1)).replace(/[\[\]:*?\/\\]/g,' ').trim().slice(0,31)||'Sheet'+(i+1);const b=n;let k=2;while(used.has(n.toLowerCase()))n=b.slice(0,28)+' '+k++;used.add(n.toLowerCase());return {...s,name:n}});
+ const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const files=[
+  ['[Content_Types].xml',H+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',H+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',XSTY],
+  ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,H+sheetXml(s).replace(H,'')])
+ ].map(([name,t])=>({name,data:U8.encode(t)}));
+ return zip(files);
+}
+function dlBlob(name,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1500)}
+function saveXlsx(name,sheets){dlBlob(name,buildXlsx(sheets))}
+/*XL-END*/
+
+/* ===== Excel reports ===== */
+let RX={academic:'',grade:'',enroll:'',month:today().slice(0,7),date:today()};
+const xsum=(L,k)=>L.reduce((t,x)=>t+ +x[k],0);
+const xfile=p=>p+'-'+today()+'.xlsx';
+const xtitle=t=>XTI([t+' - '+db.school+(db.branch?' ('+branchName(db.branch)+')':'')]);
+const mAmt=(r,id)=>r.pays.filter(p=>p.method===id).reduce((t,p)=>t+ +p.amount,0);
+const itemsTxt=r=>r.lines.map(l=>l.desc+(l.lump?'':' ('+monLabel(lm(r,l))+')')).join(', ');
+const statusTxt=(due,paid)=>due>0&&paid>=due?'ပေးပြီး':paid>0?'တစ်စိတ်တစ်ပိုင်း':'မပေးရသေး';
+const lunchPlain=e=>{const i=itemsOf(e).find(i=>/lunch|ထမင်း/i.test(i.desc));if(!i)return '-';if(i.on===false)return 'မစား';const k=i.skip?Object.keys(i.skip).length:0;return 'စား'+(k?' ('+k+' လမစား)':'')};
+const gOrder=id=>db.grades.findIndex(g=>g.id===id);
+const sortEn=es=>[...es].sort((a,b)=>gOrder(a.grade)-gOrder(b.grade)||(by('students',a.student).name||'').localeCompare(by('students',b.student).name||''));
+const enrollsX=()=>db.enrolls.filter(e=>vis(e)&&e.academic===RX.academic&&(!RX.grade||e.grade===RX.grade));
+const CLSH=['No','Code','Name','Gender','Age','Grade','Room','ထမင်း','ပေးချေပုံ','Total Due','Paid','Balance','Status'];
+const CLSW=[6,12,26,10,12,14,14,16,12,14,14,14,16];
+function clsRows(es){
+ let D=0,P=0,B=0;
+ const rows=es.map((e,i)=>{const s=by('students',e.student),L=ledger(e),due=xsum(L,'due'),paid=xsum(L,'paid'),rem=xsum(L,'remain');D+=due;P+=paid;B+=rem;
+  return [i+1,s.code||'',s.name||'',s.gender||'',age(s.birth),by('grades',e.grade).name||'',by('rooms',e.room).name||'',lunchPlain(e),e.plan==='lump'?'အရစ်ကျ':'လစဉ်',due,paid,rem,statusTxt(due,paid)]});
+ return {rows,D,P,B,total:XT(['','','Total','','','','','','',D,P,B,''])};
+}
+const STH=['No','Code','Name','Gender','Birthdate','Age','Father','Father NRC','Mother','Mother NRC','Phone / Contacts','Address','Branch','Registration','Grade','Room','Enroll Date'];
+const STW=[6,12,26,10,14,12,22,20,22,20,30,34,14,14,14,14,14];
+function stuRow(e,i){const s=by('students',e.student);return [i+1,s.code||'',s.name||'',s.gender||'',dmy(s.birth),age(s.birth),s.father||'',s.fatherNrc||'',s.mother||'',s.motherNrc||'',(s.contacts&&s.contacts.length?s.contacts.map(c=>(c.name||'')+' '+(c.phone||'')).join(' / '):s.phone||''),s.address||'',branchName(s.branch),dmy(s.reg),by('grades',e.grade).name||'',by('rooms',e.room).name||'',dmy(e.date)]}
+function xStudents(){
+ const es=sortEn(enrollsX());if(!es.length)return alert('ဒီပညာသင်နှစ်မှာ ကျောင်းသား မရှိပါ');
+ saveXlsx(xfile('students-info'),[{name:'Students',widths:STW,rows:[xtitle('ကျောင်းသား အချက်အလက် - '+(by('academics',RX.academic).name||'')+(RX.grade?' - '+by('grades',RX.grade).name:'')+' ('+es.length+' ဦး)'),[],XH(STH),...es.map(stuRow),XT(['','','Total',es.length])]}]);
+}
+function xStudentsByGrade(){
+ const es=sortEn(enrollsX()),gs=db.grades.filter(g=>es.some(e=>e.grade===g.id));
+ if(!gs.length)return alert('ဒီပညာသင်နှစ်မှာ ကျောင်းသား မရှိပါ');
+ const an=by('academics',RX.academic).name||'';
+ saveXlsx(xfile('students-info-by-grade'),[{name:'Summary',widths:[24,12,10,10],rows:[xtitle('အတန်းအလိုက် ကျောင်းသားဦးရေ - '+an),[],XH(['Grade','Students','Male','Female']),...gs.map(g=>{const l=es.filter(e=>e.grade===g.id),m=l.filter(e=>by('students',e.student).gender==='Male').length;return [g.name,l.length,m,l.length-m]}),XT(['Total',es.length,es.filter(e=>by('students',e.student).gender==='Male').length,es.filter(e=>by('students',e.student).gender!=='Male').length])]},
+  ...gs.map(g=>{const l=es.filter(e=>e.grade===g.id);return {name:g.name,widths:STW,rows:[xtitle(g.name+' - '+an+' ('+l.length+' ဦး)'),[],XH(STH),...l.map(stuRow),XT(['','','Total',l.length])]}})]);
+}
+function xClass(){
+ const gs=RX.grade?db.grades.filter(g=>g.id===RX.grade):db.grades,a=by('academics',RX.academic),es=enrollsX();
+ const sh=[],sumRows=[];let TD=0,TP=0,TB=0,TS=0;
+ gs.forEach(g=>{
+  const ge=sortEn(es.filter(e=>e.grade===g.id));if(!ge.length&&!RX.grade)return;
+  const c=clsRows(ge);TD+=c.D;TP+=c.P;TB+=c.B;TS+=ge.length;
+  const male=ge.filter(e=>by('students',e.student).gender==='Male').length;
+  sumRows.push([g.name,ge.length,male,ge.length-male,c.D,c.P,c.B]);
+  sh.push({name:g.name,widths:CLSW,rows:[xtitle(g.name+' - '+(a.name||'')),[],XH(CLSH),...c.rows,c.total]});
+ });
+ sh.unshift({name:'Summary',widths:[22,12,10,10,16,16,16],rows:[xtitle('အတန်းအလိုက် အနှစ်ချုပ် - '+(a.name||'')),[],XH(['Grade','Students','Male','Female','Total Due','Paid','Balance']),...sumRows,XT(['Total',TS,'','',TD,TP,TB])]});
+ saveXlsx(xfile('class-report'),sh);
+}
+function studentSheet(e){
+ const s=by('students',e.student),L=ledger(e),mine=db.receipts.filter(r=>r.student===e.student&&r.academic===e.academic).sort((a,b)=>a.date<b.date?-1:1);
+ const rows=[xtitle(s.name+' - '+(by('grades',e.grade).name||'')),['Academic',by('academics',e.academic).name||'','Father',s.father||'','Phone',phoneOf(s)],[],XH(['Month','Description','Due','Paid','Balance','Status'])];
+ L.forEach(l=>rows.push([l.lump?'Year':monLabel(l.month),l.desc,l.due,l.paid,l.remain,statusTxt(l.due,l.paid)]));
+ rows.push(XT(['','Total',xsum(L,'due'),xsum(L,'paid'),xsum(L,'remain'),'']),[],XTI(['ပေးခဲ့သမျှ ဘောင်ချာများ']),XH(['No','Pay Date','Months','Description','Discount','Net','Payment']));
+ mine.forEach(r=>rows.push([r.no,dmy(r.date),[...new Set(r.lines.map(l=>lm(r,l)))].map(monLabel).join(', '),r.lines.map(l=>l.desc+(l.bal>0?' (ကျန် '+num(l.bal)+')':'')).join(', '),r.discount,r.net,r.pays.map(p=>(by('methods',p.method).name||'')+' '+num(p.amount)).join(', ')]));
+ return {name:s.name||'Student',widths:[16,30,14,14,14,18,34],rows};
+}
+function xStudent(){
+ if(!RX.enroll)return alert('ကျောင်းသား ရွေးပါ');
+ if(RX.enroll==='ALL'){const es=sortEn(enrollsX());if(!es.length)return alert('ကျောင်းသား မရှိပါ');return saveXlsx(xfile('students-fee-all'),es.map(studentSheet))}
+ const e=by('enrolls',RX.enroll);saveXlsx(xfile('student-'+(by('students',e.student).name||'fee').replace(/[^\p{L}\p{N}]+/gu,'-')),[studentSheet(e)]);
+}
+const RCH=()=>['No','Pay Date','Student','Class','Description',...db.methods.map(m=>m.name),'Discount','Net'];
+const rcRow=r=>[r.no,dmy(r.date),by('students',r.student).name||'',by('grades',r.grade).name||'',itemsTxt(r),...db.methods.map(m=>mAmt(r,m.id)),r.discount,r.net];
+const rcTot=list=>XT(['','','','','Total',...db.methods.map(m=>list.reduce((t,r)=>t+mAmt(r,m.id),0)),list.reduce((t,r)=>t+ +r.discount,0),list.reduce((t,r)=>t+ +r.net,0)]);
+const RCW=()=>[6,14,26,14,40,...db.methods.map(()=>14),12,14];
+function xMonth(){
+ const m=RX.month;if(!m)return alert('လ ရွေးပါ');
+ const rc=db.receipts.filter(r=>vis(r)&&r.date.slice(0,7)===m).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.no-b.no),t=summary(rc);
+ let due=0,paid=0;const unp=[];
+ db.enrolls.filter(vis).forEach(e=>ledger(e).filter(l=>!l.lump&&l.month===m).forEach(l=>{due+=l.due;paid+=l.paid;if(l.remain>0){const s=by('students',e.student);unp.push([s.name||'',by('grades',e.grade).name||'',phoneOf(s),l.desc,l.due,l.paid,l.remain])}}));
+ unp.sort((a,b)=>a[0].localeCompare(b[0]));
+ const sum=[xtitle('လချုပ် - '+monLabel(m)),[],XH(['ငွေလက်ခံမှု ('+monLabel(m)+' တစ်လအတွင်း)','Amount']),['ဘောင်ချာ အရေအတွက်',rc.length],...db.methods.map(x=>[x.name,t.m[x.id]||0]),['Discount',t.discount],XT(['စုစုပေါင်း ရငွေ (Net)',t.net]),[],XH([monLabel(m)+' လအတွက် ကောက်ရန်/ပေးပြီး','Amount']),['ကောက်ရန် စုစုပေါင်း',due],['ပေးပြီး',paid],XT(['ကျန်ငွေ',due-paid]),[],['မှတ်ချက် - အရစ်ကျ ကျောင်းလခ ပေးငွေများကို ငွေလက်ခံမှုထဲတွင်သာ ပါဝင်သည်။']];
+ saveXlsx('month-report-'+m+'.xlsx',[{name:'Summary',widths:[44,18],rows:sum},{name:'Receipts',widths:RCW(),rows:[xtitle('ဘောင်ချာများ - '+monLabel(m)),[],XH(RCH()),...rc.map(rcRow),rcTot(rc)]},{name:'မပေးရသေးသူ',widths:[26,14,16,24,14,14,14],rows:[xtitle('မပေးရသေးသူများ - '+monLabel(m)),[],XH(['Student','Grade','Phone','Description','Due','Paid','Balance']),...unp,XT(['','','','Total',unp.reduce((x,r)=>x+r[4],0),unp.reduce((x,r)=>x+r[5],0),unp.reduce((x,r)=>x+r[6],0)])]}]);
+}
+function xDay(){
+ const d=RX.date;if(!d)return alert('ရက်စွဲ ရွေးပါ');
+ const rc=db.receipts.filter(r=>vis(r)&&r.date===d).sort((a,b)=>a.no-b.no),t=summary(rc);
+ saveXlsx('daily-report-'+d+'.xlsx',[{name:'Daily',widths:RCW(),rows:[xtitle('Daily Report - '+dmy(d)),[],XH(RCH()),...rc.map(rcRow),rcTot(rc),[],XH(['','','','','Payment',...db.methods.map(m=>m.name),'Discount','Net']),['','','','','ပေါင်း',...db.methods.map(m=>t.m[m.id]||0),t.discount,t.net],[],['','','','','ဘောင်ချာ အရေအတွက်',rc.length]]}]);
+}
+function xYear(){
+ const a=by('academics',RX.academic);if(!a.id)return alert('Academic ရွေးပါ');
+ const es=sortEn(db.enrolls.filter(e=>vis(e)&&e.academic===a.id)),rc=db.receipts.filter(r=>vis(r)&&r.academic===a.id).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.no-y.no);
+ const bill={};let lump={due:0,paid:0,remain:0};
+ es.forEach(e=>ledger(e).forEach(l=>{if(l.lump){lump.due+=l.due;lump.paid+=l.paid;lump.remain+=l.remain;return}const b=bill[l.month]||(bill[l.month]={due:0,paid:0,remain:0});b.due+=l.due;b.paid+=l.paid;b.remain+=l.remain}));
+ const bm=Object.keys(bill).sort(),pm=[...new Set(rc.map(r=>r.date.slice(0,7)))].sort();
+ const rows1=bm.map(m=>[monLabel(m),bill[m].due,bill[m].paid,bill[m].remain]);
+ if(lump.due)rows1.push(['ကျောင်းလခ အရစ်ကျ (နှစ်စာ)',lump.due,lump.paid,lump.remain]);
+ const BD=rows1.reduce((t,r)=>t+r[1],0),BP=rows1.reduce((t,r)=>t+r[2],0),BR=rows1.reduce((t,r)=>t+r[3],0);
+ const cash=pm.map(m=>{const l=rc.filter(r=>r.date.slice(0,7)===m),t=summary(l);return [monLabel(m),...db.methods.map(x=>t.m[x.id]||0),t.discount,t.net,l.length]});
+ const ct=summary(rc);
+ const sumRows=[xtitle('နှစ်ချုပ် - '+a.name),[],XH(['လအလိုက် ကောက်ရန် / ပေးပြီး / ကျန်','Billed','Paid','Balance']),...rows1,XT(['Total',BD,BP,BR]),[],XH(['ငွေလက်ခံသည့်လ',...db.methods.map(x=>x.name),'Discount','Net','ဘောင်ချာ']),...cash,XT(['Total',...db.methods.map(x=>ct.m[x.id]||0),ct.discount,ct.net,rc.length])];
+ const gr=db.grades.map(g=>{const ge=es.filter(e=>e.grade===g.id);if(!ge.length)return null;const c=clsRows(ge);return [g.name,ge.length,c.D,c.P,c.B]}).filter(Boolean);
+ const c=clsRows(es);
+ saveXlsx('year-report-'+a.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'.xlsx',[
+  {name:'Summary',widths:[40,16,16,16,16,16,14],rows:sumRows},
+  {name:'Students',widths:CLSW,rows:[xtitle('ကျောင်းသားအားလုံး - '+a.name),[],XH(CLSH),...c.rows,c.total]}]);
+}
+function exportPage(){
+ if(!db.academics.some(a=>a.id===RX.academic)){const a=[...db.academics].sort((x,y)=>(y.start||'')>(x.start||'')?1:-1)[0];RX.academic=a?a.id:''}
+ const es=sortEn(enrollsX());
+ if(RX.enroll&&RX.enroll!=='ALL'&&!es.some(e=>e.id===RX.enroll))RX.enroll='';
+ const card=(ic,c,title,desc,ctl,fn)=>`<div class="xc"><div class="xh"><span class="xi ${c}">${svg(ic)}</span><div><b>${title}</b><small>${desc}</small></div></div>${ctl||''}<button onclick="${fn}">${svg('download')} Excel ထုတ်မည်</button></div>`;
+ $('main').innerHTML=`<div class="card">${head('Excel Export - '+scope())}<div class="grid">
+ ${field('Academic (ပညာသင်နှစ်)',`<select onchange="RX.academic=this.value;render()">${opts('academics',RX.academic)}</select>`)}
+ ${field('အတန်း (စစ်ထုတ်ရန်)',`<select onchange="RX.grade=this.value;render()"><option value="">အတန်းအားလုံး</option>${db.grades.map(g=>`<option value="${g.id}" ${g.id===RX.grade?'selected':''}>${esc(g.name)}</option>`).join('')}</select>`)}</div>
+ <p><small>📥 .xlsx ဖိုင်ကို Excel / Google Sheets / ဖုန်းထဲက Sheets app မှာ ဖွင့်လို့ရပါတယ်။ ဒေတာက ကျောင်းခွဲရွေးထားတာ (${esc(scope())}) အတိုင်း ထွက်ပါမယ်။</small></p></div>
+ <div class="xgrid">
+ ${card('students','c1','ကျောင်းသား အချက်အလက်','ရွေးထားတဲ့ ပညာသင်နှစ်ထဲ ပါတဲ့ ကျောင်းသားတွေပဲ - အဖေ/အမေ မှတ်ပုံတင်၊ ဖုန်း၊ လိပ်စာ၊ အတန်း (sheet တစ်ခုတည်း)',``,'xStudents()')}
+ ${card('grades','c7','အတန်းလိုက် ကျောင်းသား Info','အတန်းတစ်ခုချင်း sheet တစ်ခုစီ + ဦးရေ Summary (အပေါ်က အတန်းရွေးရင် တစ်တန်းတည်း)',``,'xStudentsByGrade()')}
+ ${card('grades','c2','အတန်းအလိုက် Report','အတန်းတစ်ခုချင်း sheet တစ်ခုစီ - ပေးရန်/ပေးပြီး/ကျန်ငွေ (အပေါ်က အတန်းရွေးရင် တစ်တန်းတည်း)',``,'xClass()')}
+ ${card('user','c3','ကျောင်းသားတစ်ယောက်ချင်း လစာ','လအလိုက် ကောက်ရန်/ပေးပြီး/ကျန် နဲ့ ဘောင်ချာများ',`<div class="xctl"><select onchange="RX.enroll=this.value"><option value="">-- ကျောင်းသား ရွေးပါ --</option><option value="ALL" ${RX.enroll==='ALL'?'selected':''}>ကျောင်းသားအားလုံး (တစ်ယောက် sheet တစ်ခု)</option>${es.map(x=>`<option value="${x.id}" ${x.id===RX.enroll?'selected':''}>${esc(enrollName(x))}</option>`).join('')}</select></div>`,'xStudent()')}
+ ${card('academics','c4','လချုပ် Report','ရွေးတဲ့လ ငွေလက်ခံမှု၊ ဘောင်ချာ၊ မပေးရသေးသူ',`<div class="xctl"><input type="month" value="${RX.month}" onchange="RX.month=this.value"></div>`,'xMonth()')}
+ ${card('layers','c5','နှစ်ချုပ် Report','ပညာသင်နှစ်တစ်ခုလုံး - လအလိုက် ကောက်ရန်/ပေးပြီး/ကျန်၊ ငွေလက်ခံမှု၊ ကျောင်းသားအလိုက်',``,'xYear()')}
+ ${card('clock','c6','Daily Report','ရွေးတဲ့နေ့ ငွေလက်ခံမှု ဘောင်ချာများ',`<div class="xctl"><input type="date" value="${RX.date}" onchange="RX.date=this.value"></div>`,'xDay()')}
+ </div>`;
+}
+
+
+/* ===== Cash receive: ကျောင်းသား ရှာရန် (ပုံပါ) ===== */
+const avatar=(s,cls='av')=>s&&s.photo?`<img class="${cls}" src="${esc(s.photo)}">`:`<span class="${cls} ph">${esc((s&&s.name||'?').trim().charAt(0).toUpperCase())}</span>`;
+function stuPick(e){const s=by('students',e.student);return `<div class="picked">${avatar(s,'av big')}<div><b>${esc(s.name)}</b><br><small>${esc(s.code||'')} · ${esc(by('grades',e.grade).name)} · ${esc(by('academics',e.academic).name)}</small></div></div>`}
+function stuSearch(){
+ const q=($('sq').value||'').trim().toLowerCase(),box=$('sres');if(q.startsWith(QR_PFX.toLowerCase())){box.style.display='none';return}
+ const list=db.enrolls.filter(vis).filter(x=>{const s=by('students',x.student);return !q||(s.name||'').toLowerCase().includes(q)||(s.code||'').toLowerCase().includes(q)}).slice(0,30);
+ box.innerHTML=list.length?list.map(x=>{const s=by('students',x.student);return `<div class="sr ${x.id===cashE?'sel':''}" onmousedown="pickStudent('${x.id}')">${avatar(s)}<div><b>${esc(s.name)}</b><br><small>${esc(s.code||'')} · ${esc(by('grades',x.grade).name)} · ${esc(by('academics',x.academic).name)}</small></div></div>`}).join(''):'<div class="sr"><small>မတွေ့ပါ</small></div>';
+ box.style.display='block';
+}
+document.addEventListener('click',ev=>{const b=document.getElementById('sres');if(b&&!ev.target.closest('.sp'))b.style.display='none'});
+
+/* ===== QR encoder (Kazuhiko Arase, MIT) ===== */
+const QRLIB=(()=>{const M={},C={};const req=n=>{n=n.replace('./','');if(!C[n]){const m={exports:{}};C[n]=m;M[n](m,m.exports,req)}return C[n].exports};
+M['QRMode']=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+M['QRErrorCorrectLevel']=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+M['QRMaskPattern']=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+M['QRMath']=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+M['QRPolynomial']=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+M['QRRSBlock']=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+M['QRUtil']=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+M['QR8bitByte']=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+M['QRBitBuffer']=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+M['index']=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+return {QRCode:req('index'),ECL:req('QRErrorCorrectLevel')}})();
+
+const QR_PFX='SCH1|';
+function qrSvg(text,px){
+ const q=new QRLIB.QRCode(-1,QRLIB.ECL.M);q.addData(text);q.make();
+ const n=q.getModuleCount(),b=2;let d='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+b} ${r+b}h1v1h-1z`;
+ return `<svg class="qr" viewBox="0 0 ${n+2*b} ${n+2*b}" width="${px}" height="${px}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0b2a14"/></svg>`;
+}
+/* ===== QR scan → Cash Receive ===== */
+function scanResolve(text){
+ text=String(text||'').trim();
+ if(!text.startsWith(QR_PFX))return false;
+ const st=by('students',text.slice(QR_PFX.length));
+ if(!st.id){alert('ဒီ QR ရဲ့ ကျောင်းသားကို ဒီစနစ်ထဲမှာ မတွေ့ပါ');return true}
+ const es=db.enrolls.filter(e=>e.student===st.id).sort((a,b)=>(by('academics',b.academic).start||'')>(by('academics',a.academic).start||'')?1:-1);
+ if(!es.length){alert(st.name+' - Enrollment မလုပ်ရသေးပါ');return true}
+ const e=es.find(x=>ledger(x).some(l=>l.remain>0))||es[0];
+ if(!can('cash')){stopScan();alert('Cash Receive ကို ကြည့်ခွင့်မရှိပါ');return true}
+ stopScan();page='cash';adding=true;editing=null;cashE=e.id;render();scrollTo(0,0);
+ return true;
+}
+let scanStream=null,scanOn=false;
+function stopScan(){scanOn=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const m=$('scanM');if(m)m.remove()}
+function loadJsQR(){return new Promise((ok,no)=>{if(window.jsQR)return ok();const u=['https://unpkg.com/jsqr@1.4.0/dist/jsQR.js','https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'];let i=0;const t=()=>{if(i>=u.length)return no();const x=document.createElement('script');x.src=u[i++];x.onload=ok;x.onerror=t;document.head.appendChild(x)};t()})}
+async function qrScan(){
+ stopScan();
+ document.body.insertAdjacentHTML('beforeend',`<div id="scanM" class="scanm"><div class="scanbox"><h3>📷 ကဒ်ပေါ်က QR ကို ကင်မရာနဲ့ ချိန်ပါ</h3><div class="vw"><video id="scanV" playsinline muted></video><i></i></div><p id="scanS"><small>ကင်မရာ ဖွင့်နေပါတယ်...</small></p><button class="light" onclick="stopScan()">Cancel</button></div></div>`);
+ const st=t=>{const e=$('scanS');if(e)e.innerHTML='<small>'+t+'</small>'};
+ try{
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  const v=$('scanV');v.srcObject=scanStream;await v.play();scanOn=true;st('QR ကို ဘောင်ထဲ ထည့်ပါ...');
+  let det=null;
+  if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){det=null}}
+  if(!det){try{await loadJsQR()}catch(e){st('⚠️ ဒီ browser မှာ QR ဖတ်ဖို့ internet လိုပါတယ် (သို့) Chrome သုံးပါ။ QR scanner စက်ရှိရင် Student ရှာကွက်ထဲမှာ ဖတ်လို့ရပါတယ်။');return}}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const tick=async()=>{
+   if(!scanOn)return;
+   try{
+    if(v.readyState>=2&&v.videoWidth){
+     let txt='';
+     if(det){const r=await det.detect(v);if(r.length)txt=r[0].rawValue}
+     else{const k=Math.min(1,640/v.videoWidth);cv.width=v.videoWidth*k;cv.height=v.videoHeight*k;cx.drawImage(v,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(im.data,cv.width,cv.height);if(r)txt=r.data}
+     if(txt&&scanResolve(txt))return;
+     if(txt)st('ဒီ QR က ကျောင်းသားကဒ် မဟုတ်ပါ');
+    }
+   }catch(e){}
+   setTimeout(tick,200);
+  };tick();
+ }catch(e){st('⚠️ ကင်မရာ ဖွင့်လို့မရပါ - ခွင့်ပြုချက် (Permission) ပေးထားမပေးထားစစ်ပါ။ (https သို့မဟုတ် ဖိုင်ကိုတိုက်ရိုက်ဖွင့်ထားမှ ရပါမယ်)')}
+}
+
+/* ===== ကျောင်းသားကဒ် ===== */
+let CD={academic:'',grades:[],q:''};
+function cardEnroll(sid,aid){const l=db.enrolls.filter(e=>e.student===sid);return l.find(e=>e.academic===aid)||l.sort((a,b)=>a.date<b.date?1:-1)[0]||{}}
+function cardHTML(s,e,side){
+ const g=by('grades',e.grade).name||'',r=by('rooms',e.room).name||'',ac=by('academics',e.academic).name||'',br=branchName(s.branch);
+ const ph=phoneOf(s),row=(k,v)=>v?`<div class="cr"><span>${k}</span><b>${esc(v)}</b></div>`:'';
+ if(side==='back')return `<div class="idc back"><div class="idb-top"><img src="${esc(db.logo||DEFAULT_LOGO)}"><div><b>${esc(db.school)}</b><small>${esc(br)}</small></div></div>
+  <div class="idb-body"><h5>အချက်အလက်</h5>${row('Father',s.father)}${row('Mother',s.mother)}${row('Phone',ph)}${row('Address',s.address)}</div>
+  <div class="idb-qr">${qrSvg(QR_PFX+s.id,84)}<small>${esc(s.code||'')}</small></div>
+  <div class="idb-foot">${ac?esc(ac):''}</div><img class="wm" src="${esc(db.logo||DEFAULT_LOGO)}"></div>`;
+ return `<div class="idc front"><div class="idf-top"><img class="lg" src="${esc(db.logo||DEFAULT_LOGO)}"><div class="sn">${esc(db.school)}</div><small>${esc(br)}</small></div>
+  <div class="idf-ph">${s.photo?`<img src="${esc(s.photo)}">`:`<span>👤</span>`}</div>
+  <div class="idf-name">${esc(s.name||'')}</div><div class="idf-code">${esc(s.code||'')}</div>
+  <div class="idf-info">${row('Class',g+(r?' / '+r:''))}${row('DOB',dmy(s.birth)+(s.gender?' · '+s.gender:''))}${row('Year',ac)}</div>
+  <div class="idf-bar"></div></div>`;
+}
+function cardPair(sid,aid){const s=by('students',sid),e=cardEnroll(sid,aid);return `<div class="pair">${cardHTML(s,e,'front')}${cardHTML(s,e,'back')}</div>`}
+function cardList(){
+ if(!db.academics.some(a=>a.id===CD.academic)){const a=[...db.academics].sort((x,y)=>(y.start||'')>(x.start||'')?1:-1)[0];CD.academic=a?a.id:''}
+ const q=CD.q.trim().toLowerCase();
+ return db.enrolls.filter(e=>vis(e)&&e.academic===CD.academic&&(!CD.grades.length||CD.grades.includes(e.grade))).filter(e=>{const s=by('students',e.student);return !q||(s.name||'').toLowerCase().includes(q)||(s.code||'').toLowerCase().includes(q)}).sort((a,b)=>(db.grades.findIndex(g=>g.id===a.grade)-db.grades.findIndex(g=>g.id===b.grade))||(by('students',a.student).name||'').localeCompare(by('students',b.student).name||''));
+}
+function togCG(id){CD.grades=CD.grades.includes(id)?CD.grades.filter(x=>x!==id):[...CD.grades,id];render()}
+function cardsPage(){
+ const list=cardList();
+ const chips=db.grades.filter(visB).map(g=>`<label class="chip ${CD.grades.includes(g.id)?'on':''}"><input type="checkbox" ${CD.grades.includes(g.id)?'checked':''} onchange="togCG('${g.id}')">${esc(g.name)}</label>`).join('');
+ $('main').innerHTML=`<div class="card">${head('ကျောင်းသားကဒ် - '+scope(),`<select onchange="CD.academic=this.value;render()">${opts('academics',CD.academic)}</select>`)}
+ <div class="grid">${field('အမည်/Code ရှာရန်',`<input value="${esc(CD.q)}" placeholder="🔍" onchange="CD.q=this.value;render()">`)}</div>
+ <div class="chips"><label class="chip ${CD.grades.length?'':'on'}" onclick="CD.grades=[];render()">အတန်းအားလုံး</label>${chips}</div>
+ <p><b>${list.length}</b> ယောက် <button onclick="printCards()" ${list.length?'':'disabled'}>🖨 ကဒ်အားလုံး Print (${list.length})</button></p>
+ <div class="cardgrid">${list.slice(0,60).map(e=>cardPair(e.student,e.academic)).join('')||'<p>ကျောင်းသား မရှိပါ</p>'}</div>${list.length>60?`<p><small>အရင် ၆၀ ကိုသာ ပြထားပါတယ်၊ Print လုပ်ရင် အားလုံးပါပါမယ်။</small></p>`:''}</div>`;
+}
+function showCards(html){
+ $('print').innerHTML=`<div class="bar"><button onclick="window.print()">🖨 Print</button><button class="light" onclick="closePrint()">Close</button></div><div class="cardsheet">${html}</div>`;
+ $('print').classList.add('show','cards');
+}
+function printCards(){showCards(cardList().map(e=>cardPair(e.student,e.academic)).join(''))}
+function cardOne(sid){showCards(cardPair(sid,''))}
+
+/* ===== ထမင်းစားသူ ဦးရေ ===== */
+let LN={academic:'',month:today().slice(0,7),grades:[]};
+const lunchItem=e=>itemsOf(e).find(i=>/lunch|ထမင်း/i.test(i.desc));
+function lunchState(e,m){
+ const i=lunchItem(e);if(!i||i.on===false)return 'no';
+ if(!inRange(e,m)||i.once)return 'no';
+ if(i.skip&&i.skip[m])return 'no';
+ if(i.start&&m<i.start.slice(0,7))return 'no';
+ if(i.due&&m>i.due.slice(0,7))return 'no';
+ if(i.free)return 'free';
+ return monthAmt(i,m)>0?'pay':'no';
+}
+function lunchData(){
+ if(!db.academics.some(a=>a.id===LN.academic)){const a=[...db.academics].sort((x,y)=>(y.start||'')>(x.start||'')?1:-1)[0];LN.academic=a?a.id:''}
+ const es=db.enrolls.filter(e=>vis(e)&&e.academic===LN.academic&&(!LN.grades.length||LN.grades.includes(e.grade)));
+ const rows=db.grades.filter(g=>!LN.grades.length||LN.grades.includes(g.id)).map(g=>{
+  const l=es.filter(e=>e.grade===g.id),c={pay:0,free:0,no:0};l.forEach(e=>c[lunchState(e,LN.month)]++);
+  return {g,total:l.length,...c,eat:c.pay+c.free,list:l};
+ }).filter(r=>r.total);
+ const T=rows.reduce((t,r)=>({total:t.total+r.total,pay:t.pay+r.pay,free:t.free+r.free,no:t.no+r.no,eat:t.eat+r.eat}),{total:0,pay:0,free:0,no:0,eat:0});
+ return {rows,T,es};
+}
+function togLG(id){LN.grades=LN.grades.includes(id)?LN.grades.filter(x=>x!==id):[...LN.grades,id];render()}
+const LTAG={pay:'<span class="tg ok">🍚 စား</span>',free:'<span class="tg fr">🎁 Free</span>',no:'<span class="tg no">✘ မစား</span>'};
+function lunchPage(){
+ const {rows,T,es}=lunchData();
+ const chips=db.grades.map(g=>`<label class="chip ${LN.grades.includes(g.id)?'on':''}"><input type="checkbox" ${LN.grades.includes(g.id)?'checked':''} onchange="togLG('${g.id}')">${esc(g.name)}</label>`).join('');
+ const names=rows.flatMap(r=>sortEn(r.list)).map(e=>{const s=by('students',e.student);return [esc(by('grades',e.grade).name),esc(s.name),esc(s.gender),LTAG[lunchState(e,LN.month)]]});
+ $('main').innerHTML=`<div class="card">${head('ထမင်းစားသူ ဦးရေ - '+scope(),`<select onchange="LN.academic=this.value;render()">${opts('academics',LN.academic)}</select><input type="month" value="${LN.month}" onchange="LN.month=this.value||LN.month;render()">`)}
+ <p><b>အတန်းရွေးပါ</b> <small>(တစ်တန်း၊ နှစ်တန်း၊ သုံးတန်း ပေါင်းကြည့်လို့ရပါတယ်၊ မရွေးရင် အားလုံး)</small></p>
+ <div class="chips"><label class="chip ${LN.grades.length?'':'on'}" onclick="LN.grades=[];render()">အားလုံး</label>${chips}</div>
+ <div class="grid"><div class="stat">${monLabel(LN.month)} - ထမင်းစားသူ စုစုပေါင်း<b>${T.eat}</b></div><div class="stat">ပိုက်ဆံပေးစား<b>${T.pay}</b></div><div class="stat">🎁 ကျောင်းက ကြွေး (Free)<b>${T.free}</b></div><div class="stat">မစားသူ<b>${T.no}</b></div></div>
+ <h4>အတန်းအလိုက်</h4>
+ ${grid(['Grade','ကျောင်းသား','ပေးစား','Free','စားသူပေါင်း','မစား'],[...rows.map(r=>[esc(r.g.name),r.total,r.pay,r.free,'<b>'+r.eat+'</b>',r.no]),['<b>ပေါင်း</b>','<b>'+T.total+'</b>','<b>'+T.pay+'</b>','<b>'+T.free+'</b>','<b>'+T.eat+'</b>','<b>'+T.no+'</b>']])}
+ <h4>နာမည်စာရင်း</h4>${grid(['Grade','Student','Gender','ထမင်း'],names)}
+ <div class="foot"><button onclick="xLunch()">${svg('download')} Excel ထုတ်မည်</button></div></div>`;
+}
+function xLunch(){
+ const {rows,T}=lunchData();if(!rows.length)return alert('ကျောင်းသား မရှိပါ');
+ const an=by('academics',LN.academic).name||'',tx={pay:'စား (ပိုက်ဆံပေး)',free:'စား (Free)',no:'မစား'};
+ saveXlsx('lunch-count-'+LN.month+'.xlsx',[{name:'Summary',widths:[22,14,14,10,16,10],rows:[xtitle('ထမင်းစားသူ ဦးရေ - '+monLabel(LN.month)+' ('+an+')'),[],XH(['Grade','ကျောင်းသား','ပေးစား','Free','စားသူပေါင်း','မစား']),...rows.map(r=>[r.g.name,r.total,r.pay,r.free,r.eat,r.no]),XT(['Total',T.total,T.pay,T.free,T.eat,T.no])]},
+  {name:'Names',widths:[6,14,26,10,22],rows:[xtitle('ထမင်းစားသူ နာမည်စာရင်း - '+monLabel(LN.month)),[],XH(['No','Grade','Name','Gender','ထမင်း']),...rows.flatMap(r=>sortEn(r.list)).map((e,i)=>{const st=by('students',e.student);return [i+1,by('grades',e.grade).name||'',st.name||'',st.gender||'',tx[lunchState(e,LN.month)]]})]}]);
+}
+/* ဖုန်း/တက်ဘလက်: table ကို card ပုံစံပြောင်းနိုင်အောင် ခေါင်းစဉ်များ ထည့် */
+function labelCells(){
+ document.querySelectorAll('#main table').forEach(t=>{
+  const first=t.querySelector('tr');if(!first)return;
+  const th=[...first.querySelectorAll('th')].map(x=>x.textContent.trim());
+  if(!th.length||t.querySelector('tr:not(.f) input, tr:not(.f) select'))return;
+  t.classList.add('rt');
+  t.querySelectorAll('tr').forEach(r=>{if(r.querySelector('th'))r.classList.add('hd');else if(!r.classList.contains('f'))[...r.cells].forEach((c,i)=>{c.dataset.label=th[i]||''})});
+ });
+}
+const _render=render;render=function(){_render();labelCells()};
+/* ===== Login / User accounts ===== */
+const PAGE_LIST=[['students','Students'],['fees','School Fee'],['enroll','Enrollment'],['cards','ကျောင်းသားကဒ်'],['cash','Cash Receive'],['report','လစဉ်စာရင်း'],['lunch','ထမင်းစားသူ'],['export','Excel Export'],['overdue','မပေးရသေးသူ'],['academics','Academic'],['grades','Grade'],['rooms','Room'],['methods','Payment'],['backup','Backup / Settings']];
+const PRESETS=[['💵 ငွေကောက်သူ',['cash','overdue','cards']],['🏫 ရုံးဝန်ထမ်း',['students','enroll','cards','lunch','overdue']],['📊 စာရင်းကြည့်သူ',['report','lunch','overdue','export']]];
+let ME=null,UF=null,loginFail=0,lockUntil=0;
+const isAdmin=()=>!!ME&&ME.role==='admin';
+const can=p=>{if(!ME)return false;if(p==='users')return ME.role==='admin';return ME.role==='admin'||(ME.perms||[]).includes(p)};
+const visMenu=()=>{const a=menu.filter(m=>!m[1]||can(m[0]));return a.filter((m,i)=>m[1]||(a[i+1]&&a[i+1][1]))};
+function rndSalt(){const a=new Uint8Array(12);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function hashPw(pw,salt){
+ const t=salt+'|'+pw;
+ try{if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}
+ let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16)+t.length;
+}
+async function mkPw(pw){const salt=rndSalt();return {salt,hash:await hashPw(pw,salt)}}
+async function pwOk(u,pw){return !!u.pw&&(await hashPw(pw,u.pw.salt))===u.pw.hash}
+function sess(v){try{v===undefined?0:(v?sessionStorage.setItem('school_sess',v):sessionStorage.removeItem('school_sess'));return sessionStorage.getItem('school_sess')}catch(e){return null}}
+function authBox(html){let a=$('auth');if(!a){document.body.insertAdjacentHTML('beforeend','<div id="auth" class="auth"></div>');a=$('auth')}a.innerHTML=`<div class="authbox"><img class="alogo" src="${esc(db.logo||DEFAULT_LOGO)}"><h2>${esc(db.school)}</h2>${html}</div>`}
+function showAuth(){
+ const first=!db.users.length;
+ if(first){authBox(`<p class="asub">ပထမဆုံးအကြိမ် - <b>Admin အကောင့်</b> ဖန်တီးပါ</p><label>အမည်</label><input id="au_name" placeholder="ဥပမာ Admin"><label>Username</label><input id="au_user" autocomplete="username"><label>Password (အနည်းဆုံး ၄ လုံး)</label><input id="au_pw" type="password" autocomplete="new-password"><label>Password ထပ်ရိုက်ပါ</label><input id="au_pw2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')doSetup()"><p id="au_err" class="aerr"></p><button onclick="doSetup()">Admin အကောင့် ဖန်တီးမည်</button>`);return}
+ authBox(`<p class="asub">Login ဝင်ပါ</p><label>Username</label><input id="au_user" autocomplete="username" autofocus><label>Password</label><input id="au_pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><p id="au_err" class="aerr"></p><button onclick="doLogin()">Login</button>`);
+ setTimeout(()=>{const e=$('au_user');e&&e.focus()},50);
+}
+const aerr=t=>{const e=$('au_err');if(e)e.textContent=t};
+async function doSetup(){
+ const name=$('au_name').value.trim(),user=$('au_user').value.trim(),pw=$('au_pw').value;
+ if(!name||!user)return aerr('အမည်နဲ့ Username ထည့်ပါ');
+ if(pw.length<4)return aerr('Password အနည်းဆုံး ၄ လုံး လိုပါတယ်');
+ if(pw!==$('au_pw2').value)return aerr('Password နှစ်ခု မတူပါ');
+ const u={id:uid(),name,username:user,role:'admin',perms:[],branch:'',pw:await mkPw(pw)};
+ db.users.push(u);save();enter(u);
+}
+async function doLogin(){
+ if(Date.now()<lockUntil)return aerr('ကြိုးစားမှု များလွန်းပါတယ်။ '+Math.ceil((lockUntil-Date.now())/1000)+' စက္ကန့်စောင့်ပါ');
+ const un=$('au_user').value.trim().toLowerCase(),pw=$('au_pw').value;
+ const u=db.users.find(x=>x.username.toLowerCase()===un);
+ if(u&&await pwOk(u,pw)){loginFail=0;enter(u);return}
+ if(++loginFail>=5){lockUntil=Date.now()+30000;loginFail=0}
+ aerr('Username သို့မဟုတ် Password မှားနေပါတယ်');
+}
+function enter(u){
+ ME=u;sess(u.id);const a=$('auth');if(a)a.remove();
+ if(u.role!=='admin'&&u.branch&&db.branches.some(b=>b.id===u.branch)){db.branch=u.branch;save()}
+ page=(menu.find(m=>m[1]&&can(m[0]))||['students'])[0];editing=null;adding=false;render();
+}
+function logout(){ME=null;sess('');const m=$('meM');if(m)m.remove();render()}
+function meMenu(){
+ document.body.insertAdjacentHTML('beforeend',`<div id="meM" class="scanm"><div class="scanbox" style="text-align:left"><h3>👤 ${esc(ME.name)} <small>(${ME.role==='admin'?'Admin':'Standard user'} · ${esc(ME.username)})</small></h3>
+ <label>လက်ရှိ Password</label><input id="pw0" type="password"><label>Password အသစ်</label><input id="pw1" type="password"><label>အသစ် ထပ်ရိုက်ပါ</label><input id="pw2" type="password"><p id="pwmsg" class="aerr"></p>
+ <div class="foot"><button onclick="changeMyPw()">Password ပြောင်းမည်</button><button class="red" onclick="logout()">Logout</button><button class="light" onclick="$('meM').remove()">Close</button></div></div></div>`);
+}
+async function changeMyPw(){
+ const m=t=>$('pwmsg').textContent=t;
+ if(!await pwOk(ME,$('pw0').value))return m('လက်ရှိ Password မှားနေပါတယ်');
+ if($('pw1').value.length<4)return m('Password အနည်းဆုံး ၄ လုံး');
+ if($('pw1').value!==$('pw2').value)return m('Password နှစ်ခု မတူပါ');
+ ME.pw=await mkPw($('pw1').value);save();$('meM').remove();alert('Password ပြောင်းပြီးပါပြီ');
+}
+/* --- admin: manage users --- */
+const adminCount=()=>db.users.filter(u=>u.role==='admin').length;
+function usersPage(){
+ if(UF){userForm();return}
+ $('main').innerHTML=`<div class="card">${head('User Accounts',`<button class="light" onclick="newUser()">+ User အသစ်</button>`)}
+ <p><small>🔐 Admin = အားလုံးကြည့်/လုပ်ခွင့်ရှိ + User စီမံခွင့်။ Standard user = Admin ပေးထားတဲ့ စာမျက်နှာတွေပဲ မြင်ရ။</small></p>
+ <table class="rt"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>ကြည့်ခွင့်ရှိတာ</th><th>ကျောင်းခွဲ</th><th></th></tr></thead><tbody>${db.users.map(u=>`<tr><td data-label="Name"><b>${esc(u.name)}</b>${u.id===ME.id?' <small>(သင်)</small>':''}</td><td data-label="Username">${esc(u.username)}</td><td data-label="Role">${u.role==='admin'?'<span class="tg ok">Admin</span>':'<span class="tg fr">Standard</span>'}</td><td data-label="ကြည့်ခွင့်">${u.role==='admin'?'အားလုံး':(u.perms||[]).map(k=>esc((PAGE_LIST.find(x=>x[0]===k)||[,k])[1])).join(', ')||'-'}</td><td data-label="ကျောင်းခွဲ">${u.role==='admin'?'အားလုံး':esc(u.branch?branchName(u.branch):'အားလုံး')}</td><td>${btn('✎','Edit',`editUser('${u.id}')`)}${u.id===ME.id?'':btn('🗑','Delete',`delUser('${u.id}')`)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function newUser(){UF={id:null,name:'',username:'',role:'user',perms:[],branch:''};render()}
+function editUser(id){const u=by('users',id);UF={...u,perms:[...(u.perms||[])]};render()}
+function userForm(){
+ const u=UF;
+ $('main').innerHTML=`<div class="card">${head(u.id?'User ပြင်ရန်':'User အသစ်')}<div class="grid">
+ ${field('အမည်',`<input id="u_name" value="${esc(u.name)}">`)}${field('Username (login ဝင်ရန်)',`<input id="u_user" value="${esc(u.username)}" autocomplete="off">`)}
+ ${field(u.id?'Password အသစ် (မပြောင်းချင်ရင် ကွက်လပ်)':'Password (အနည်းဆုံး ၄ လုံး)',`<input id="u_pw" type="password" autocomplete="new-password">`)}
+ ${field('Role',`<select id="u_role" onchange="UF.role=this.value;uSync()"><option value="user" ${u.role==='user'?'selected':''}>Standard user</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select>`)}</div>
+ <div id="u_std"><h4>ကြည့်ခွင့်ပေးမည့် စာမျက်နှာများ</h4>
+ <div class="chips">${PRESETS.map(([l,ps],i)=>`<label class="chip" onclick="uPreset(${i})">${l}</label>`).join('')}<label class="chip" onclick="uAll(true)">အားလုံးရွေး</label><label class="chip" onclick="uAll(false)">အားလုံးဖယ်</label></div>
+ <div class="pg">${PAGE_LIST.map(([k,l])=>`<label class="mk"><input type="checkbox" class="up" data-k="${k}" ${u.perms.includes(k)?'checked':''}> ${l}</label>`).join('')}</div>
+ <div class="grid" style="margin-top:12px">${field('ကျောင်းခွဲ ကန့်သတ်ရန်',`<select id="u_br"><option value="">ကျောင်းခွဲအားလုံး</option>${db.branches.map(b=>`<option value="${b.id}" ${b.id===u.branch?'selected':''}>${esc(b.name)}</option>`).join('')}</select>`)}</div>
+ <p><small>ကျောင်းခွဲ ရွေးထားရင် အဲဒီ user က ကျောင်းခွဲပြောင်းလို့မရဘဲ ဒီကျောင်းခွဲ data ကိုပဲ မြင်ရပါမယ်။</small></p></div>
+ <p id="u_err" class="aerr"></p><div class="foot"><button onclick="saveUser()">Save</button><button class="light" onclick="UF=null;render()">Cancel</button></div></div>`;
+ uSync();
+}
+function uSync(){const e=$('u_std');if(e)e.style.display=($('u_role').value==='admin')?'none':'block'}
+const uChecks=()=>[...document.querySelectorAll('.up')];
+function uPreset(i){const ps=PRESETS[i][1];uChecks().forEach(c=>c.checked=ps.includes(c.dataset.k))}
+function uAll(v){uChecks().forEach(c=>c.checked=v)}
+async function saveUser(){
+ const err=t=>$('u_err').textContent=t;
+ const name=$('u_name').value.trim(),user=$('u_user').value.trim(),pw=$('u_pw').value,role=$('u_role').value;
+ if(!name||!user)return err('အမည်နဲ့ Username ထည့်ပါ');
+ if(db.users.some(x=>x.id!==UF.id&&x.username.toLowerCase()===user.toLowerCase()))return err('ဒီ Username သုံးပြီးသားပါ');
+ if(!UF.id&&pw.length<4)return err('Password အနည်းဆုံး ၄ လုံး လိုပါတယ်');
+ if(pw&&pw.length<4)return err('Password အနည်းဆုံး ၄ လုံး');
+ const perms=uChecks().filter(c=>c.checked).map(c=>c.dataset.k);
+ if(role==='user'&&!perms.length)return err('ကြည့်ခွင့်ပေးမည့် စာမျက်နှာ အနည်းဆုံး တစ်ခု ရွေးပါ');
+ if(UF.id&&by('users',UF.id).role==='admin'&&role!=='admin'&&adminCount()<2)return err('Admin တစ်ယောက်ကျန်နေလို့ Standard ပြောင်းလို့မရပါ');
+ const o={name,username:user,role,perms:role==='admin'?[]:perms,branch:role==='admin'?'':$('u_br').value};
+ if(UF.id){const u=by('users',UF.id);Object.assign(u,o);if(pw)u.pw=await mkPw(pw)}
+ else db.users.push({id:uid(),...o,pw:await mkPw(pw)});
+ save();UF=null;render();
+}
+function delUser(id){
+ const u=by('users',id);if(u.id===ME.id)return alert('ကိုယ့်အကောင့်ကို ဖျက်လို့မရပါ');
+ if(u.role==='admin'&&adminCount()<2)return alert('နောက်ဆုံး Admin ကို ဖျက်လို့မရပါ');
+ if(!confirm(u.name+' ကို ဖျက်မလား?'))return;
+ db.users=db.users.filter(x=>x.id!==id);save();render();
+}
+/* render gate: login မဝင်ရသေးရင် login မျက်နှာပြင် */
+const _gate=render;
+render=function(){
+ if(!ME){const sid=sess();const u=sid&&db.users.find(x=>x.id===sid);if(u){ME=u}else{showAuth();return}}
+ _gate();
+};
+
+render();
+</script>
+</body>
+</html>
